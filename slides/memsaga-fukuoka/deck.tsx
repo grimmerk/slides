@@ -351,11 +351,12 @@ export function buildDeck(defaultLang: Lang) {
     </a>
   );
 
+  // Functions, not constants: t() must run at render time so the language switch reaches them.
   // The same three kinds as page 2 (instructions, notes, how-to guides), in the three places they
   // can be kept. The appendix page Surfaces uses the same three column names.
-  const PLACE_APP = { title: t('Claude app', 'Claude アプリ'), sub: t('web, desktop, phone · kept with your account', 'Web・デスクトップ・スマホ／アカウントに保存') };
-  const PLACE_MINE = { title: t<ReactNode>(<>Claude Code<br />your files</>, <>Claude Code<br />自分用のファイル</>), sub: t('~/.claude on your computer · just you', 'パソコンの ~/.claude／自分だけ') };
-  const PLACE_PROJECT = { title: t<ReactNode>(<>Claude Code<br />project files</>, <>Claude Code<br />プロジェクトのファイル</>), sub: t('in the project’s Git repository · shared with the team', 'Git で管理するプロジェクト／チームで共有') };
+  const PLACE_APP = () => ({ title: t('Claude app', 'Claude アプリ'), sub: t('web, desktop, phone · kept with your account', 'Web・デスクトップ・スマホ／アカウントに保存') });
+  const PLACE_MINE = () => ({ title: t<ReactNode>(<>Claude Code<br />your files</>, <>Claude Code<br />自分用のファイル</>), sub: t('~/.claude on your computer · just you', 'パソコンの ~/.claude／自分だけ') });
+  const PLACE_PROJECT = () => ({ title: t<ReactNode>(<>Claude Code<br />project files</>, <>Claude Code<br />プロジェクトのファイル</>), sub: t('in the project’s Git repository · shared with the team', 'Git で管理するプロジェクト／チームで共有') });
 
   const GridHead = ({ title, sub, strong }: { title: ReactNode; sub: ReactNode; strong?: boolean }) => (
     <div style={{ padding: '16px 20px', background: strong ? '#e6f1ee' : panel, borderTopLeftRadius: 14, borderTopRightRadius: 14, border: `2px solid ${strong ? teal : rule}`, borderBottom: 'none' }}>
@@ -397,9 +398,9 @@ export function buildDeck(defaultLang: Lang) {
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: '230px 1fr 1fr 1fr', columnGap: 20, marginTop: 24, width: 1640 }}>
         <div />
-        <GridHead {...PLACE_APP} />
-        <GridHead {...PLACE_MINE} strong />
-        <GridHead {...PLACE_PROJECT} />
+        <GridHead {...PLACE_APP()} />
+        <GridHead {...PLACE_MINE()} strong />
+        <GridHead {...PLACE_PROJECT()} />
 
         <RowLabel>{t('Instructions', '指示')}</RowLabel>
         <GridCell>{t('Your instructions (profile, project)', '自分で書く指示（プロフィール、プロジェクト）')}</GridCell>
@@ -644,9 +645,9 @@ export function buildDeck(defaultLang: Lang) {
     <Content eyebrow={t('Appendix · The big picture, in detail', '付録 · 全体像の詳細')} heading={t('Which Claude reads which place', 'どの Claude がどこを読むか')} headingSize={56}>
       <div style={{ display: 'grid', gridTemplateColumns: '400px 410px 410px 410px', fontSize: 24, border: `1px solid ${rule}`, borderRadius: 'var(--osd-radius)', overflow: 'hidden', width: 1630, marginTop: 30 }}>
         <Cell head>{t('Where you use Claude', 'Claude を使う場所')}</Cell>
-        <Cell head>{PLACE_APP.title}<div style={{ fontWeight: 400, fontSize: 21 }}>{PLACE_APP.sub}</div></Cell>
-        <Cell head>{PLACE_MINE.title}<div style={{ fontWeight: 400, fontSize: 21 }}>{PLACE_MINE.sub}</div></Cell>
-        <Cell head>{PLACE_PROJECT.title}<div style={{ fontWeight: 400, fontSize: 21 }}>{PLACE_PROJECT.sub}</div></Cell>
+        <Cell head>{PLACE_APP().title}<div style={{ fontWeight: 400, fontSize: 21 }}>{PLACE_APP().sub}</div></Cell>
+        <Cell head>{PLACE_MINE().title}<div style={{ fontWeight: 400, fontSize: 21 }}>{PLACE_MINE().sub}</div></Cell>
+        <Cell head>{PLACE_PROJECT().title}<div style={{ fontWeight: 400, fontSize: 21 }}>{PLACE_PROJECT().sub}</div></Cell>
 
         <Cell>{t('Claude app: chat and Projects', 'Claude アプリ：チャットとプロジェクト')}</Cell>
         <Cell><Mark kind="yes">{t('your instructions, memory and skills (yours, or shared in your organisation)', '指示・メモリ・スキル（自分のもの、または組織で共有されたもの）')}</Mark></Cell>
