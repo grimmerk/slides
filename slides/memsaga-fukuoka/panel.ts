@@ -60,13 +60,16 @@ export const PANELS: PanelQ[] = [
           },
           {
             lead: ['Coverage follows risk and time.', 'どこまで確かめるかは、リスクと時間次第'],
-            body: ['Claude can help rate the risk. Also ask how confident it is.', 'リスクの見積もりは Claude にも手伝ってもらう。自信の度合いも聞く。'],
+            body: [
+              'Claude can help rank the risks. Its confidence is a hint for where to look, not a result.',
+              'リスクの順位づけは Claude にも手伝ってもらう。Claude の「自信あり」は、確かめる場所のヒントであって、結論ではない。',
+            ],
           },
           {
             lead: ['A second checker.', '別の確認役'],
             body: [
-              'Use a separate session or another agent for the final check: the one that built it is biased. Without one, ask it to step back and review again.',
-              '最終確認は別のセッションや別のエージェントに。作った本人の目には、どうしても偏りが出る。別の確認役がいないときは、作った本人に一歩引いて見直すよう頼む。',
+              'The one that built it knows what it meant, so it reads what it meant, not what it wrote. Use a separate session or another agent for the final check. Asking it to step back first helps, but does not replace a fresh reader.',
+              '作った本人は自分の意図を知っているので、書いたものではなく、意図を読んでしまう。最終確認は別のセッションや別のエージェントに。先に一歩引いて見直してもらうのも役に立つが、新しい目の代わりにはならない。',
             ],
           },
           {
@@ -181,8 +184,8 @@ export const PANELS: PanelQ[] = [
           {
             lead: ['Ask for confidence.', '自信の度合いを聞く'],
             body: [
-              'Claude often rates difficulty well, but not always, so I ask for a confidence level. It is trained to answer honestly, so this helps.',
-              'Claude は難しさをうまく見積もることが多いが、いつもではない。だから自信の度合いを聞く。Claude は正直に答えるよう訓練されているので、この質問が役に立つ。',
+              'Claude often rates difficulty well, but not always, so I ask for a confidence level too. Honest is not the same as accurate: I use its confidence to decide where to look, not as the answer.',
+              'Claude は難しさをうまく見積もることが多いが、いつもではない。だから自信の度合いも聞く。ただし、正直であることと正確であることは別。自信の度合いは、どこを確かめるかを決める材料にして、答えそのものとは考えない。',
             ],
           },
           {
@@ -236,12 +239,22 @@ export const PANELS: PanelQ[] = [
             body: ['In software, verifying can mean checking a sample; people double-check the key points.', 'ソフトウェアでは、検証は抜き取りでもよい。要所は人がダブルチェックする。'],
           },
           {
+            lead: ['How detailed a plan?', '計画をどこまで細かく？'],
+            body: [
+              'Look at three things: impact, effort, and how sure I am. Take the highest of the three, never the average. The heavier the decision, the more detailed the plan and the review.',
+              '影響の大きさ、作業量、確信度の3つを見る。平均ではなく、いちばん重いものに合わせる。重い判断ほど、計画もレビューも細かくする。',
+            ],
+          },
+          {
             lead: ['People approve the risky parts.', 'リスクの高い部分は人が承認'],
             body: ['For security and data-access work, a person gives the final approval.', 'セキュリティやデータアクセスに関わる作業は、最後に人が承認する。'],
           },
           {
-            lead: ['One-way or two-way door?', '一方通行か、引き返せるか'],
-            body: ['Can the decision be undone? The harder to undo, the more care.', 'その判断は取り消せるか。取り消しにくいほど慎重に。'],
+            lead: ['One-way or two-way door?', '一方通行か、引き返せるか（one-way / two-way door）'],
+            body: [
+              'Amazon’s way to ask whether a decision can be undone. Ask two questions: can I undo it cheaply? And if it is wrong, what would tell me, and how soon? A cheap undo that nobody would notice is a one-way door in disguise.',
+              'Amazon の言い方で、その判断を取り消せるかを問う。聞くことは2つ：安く取り消せるか。間違っていたら、何が、どれくらい早く教えてくれるか。取り消しは簡単でも誰も気づかないなら、それは姿を変えた一方通行のドア。',
+            ],
           },
           {
             lead: ['Responsibility.', '責任'],
@@ -427,6 +440,13 @@ export const PANELS: PanelQ[] = [
             body: [
               'An owner can install a plugin for everyone, or make it required; members can publish a skill to the organisation.',
               'オーナーはプラグインを全員にインストールしたり、必須にしたりできる。メンバーはスキルを組織内で共有できる。',
+            ],
+          },
+          {
+            lead: ['Keeping them up to date.', '最新に保つには'],
+            body: [
+              'A skill built for today’s model goes stale quietly as models improve. So when I make one, I also decide when to look at it again.',
+              '今のモデルに合わせて作ったスキルは、モデルが進化すると、気づかないうちに古くなる。だから作るときに、いつ見直すかも決めておく。',
             ],
           },
         ],
