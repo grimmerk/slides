@@ -39,23 +39,23 @@ export const PANELS: PanelQ[] = [
             lead: ['A checklist from the user’s side.', 'ユーザー視点のチェックリスト'],
             body: [
               'Before the work, list the user flows and scenarios that must work. Claude can draft it; a person checks it.',
-              '作業の前に、動くべきユーザーの流れやシナリオを書き出す。下書きは Claude に任せてよいが、確認は人がする。',
+              '作業の前に、必ず動かなければならない、ユーザーの操作の流れやシナリオを書き出す。下書きは Claude に任せてよいが、確認は人がする。',
             ],
           },
           {
             lead: ['Evidence, not a report.', '報告ではなく証拠'],
-            body: ['Claude really runs each check and shows proof:', 'Claude に実際に一つずつ確かめさせ、証拠を出してもらう。'],
+            body: ['Claude really runs each check and shows proof:', 'Claude に一つずつ実際に試してもらい、証拠を見せてもらう。'],
             sub: [
               ['a user interface: screenshots or a recording', '画面：スクリーンショットや録画'],
               ['a backend API: the requests and responses, or the logs', 'バックエンドの API：リクエストとレスポンス、またはログ'],
-              ['an algorithm or data work: the output data, compared with the expected results', 'アルゴリズムやデータ処理：出力データを期待値と比べる'],
+              ['an algorithm or data work: the output data, compared with the expected results', 'アルゴリズムやデータ処理：出力データと期待値の比較'],
             ],
           },
           {
             lead: ['Check where the parts meet.', 'つなぎ目で確かめる'],
             body: [
               'Work is often split, like UI (a) plus backend (b) to make the feature (c). Each part has its own tests; the main check is on (c), the end result.',
-              '作業は UI（a）＋バックエンド（b）＝機能（c）のように分かれることが多い。それぞれにテストはあるが、主に確かめるのは最終結果の（c）。',
+              '作業は画面（a）＋バックエンド（サーバー側、b）＝機能（c）のように分かれることが多い。それぞれにテストはあるが、主に確かめるのは最終結果の（c）。',
             ],
           },
           {
@@ -66,14 +66,14 @@ export const PANELS: PanelQ[] = [
             lead: ['A second checker.', '別の確認役'],
             body: [
               'Use a separate session or another agent for the final check: the one that built it is biased. Without one, ask it to step back and review again.',
-              '最終確認は別のセッションや別のエージェントに。作った本人には偏りがある。それがなければ、一歩引いて見直すよう頼む。',
+              '最終確認は別のセッションや別のエージェントに。作った本人の目には、どうしても偏りが出る。別の確認役がいないときは、作った本人に一歩引いて見直すよう頼む。',
             ],
           },
           {
-            lead: ['A test that can fail.', '失敗しうるテスト'],
+            lead: ['A test that can fail.', 'ちゃんと失敗できるテスト'],
             body: [
               'For a test that guards something important, remove the fix once and see the test fail. A test that cannot fail proves nothing.',
-              '重要なところを守るテストは、一度修正を外して失敗するか確かめる。失敗しないテストは何も証明しない。',
+              '重要なところを守るテストは、一度わざと修正を外し、テストがちゃんと失敗するか確かめる。失敗しようがないテストは、何も証明しない。',
             ],
           },
         ],
@@ -102,13 +102,13 @@ export const PANELS: PanelQ[] = [
           },
           {
             lead: ['I ask, Claude does.', '頼むのは私、やるのは Claude'],
-            body: ['I rarely edit these files myself; I ask Claude Code to review or tidy them.', '自分で編集することはほとんどない。レビューや整理は Claude Code に頼む。'],
+            body: ['I rarely edit these files myself; I ask Claude Code to review or tidy them.', 'これらのファイルを自分で編集することは、ほとんどない。レビューや整理は Claude Code に頼む。'],
           },
           {
             lead: ['Sample by risk.', 'リスクに応じて抜き取り確認'],
             body: [
               'Claude works fast and the files keep growing, so no one can check every line. I check a sample, more where the risk is higher. Micro-management hurts people but is fine for an agent; the limit is your own time.',
-              'Claude は速く、ファイルは増え続けるので、全行は確認できない。リスクの高いところほど多めに抜き取って確認する。人へのマイクロマネジメントは逆効果だが、エージェントなら問題ない。限界は自分の時間。',
+              'Claude は速く、ファイルは増え続けるので、全部の行を確認するのは誰にも無理。リスクの高いところほど多めに抜き取って確認する。人へのマイクロマネジメントは逆効果だが、エージェントなら問題ない。制約になるのは、自分の時間だけ。',
             ],
           },
           {
@@ -120,7 +120,7 @@ export const PANELS: PanelQ[] = [
             sub: [
               ['CLAUDE.md: rules for every session. Keep it short; it is read every time.', 'CLAUDE.md：すべてのセッションで守るルール。毎回読まれるので短く。'],
               ['Skills: steps for one kind of task, loaded only when needed.', 'スキル：特定の作業の手順。必要なときだけ読み込まれる。'],
-              ['Memory: facts about one project, and things that change or expire.', 'メモリ：プロジェクトについての事実や、変わるもの・期限があるもの。'],
+              ['Memory: facts about one project, and things that change or expire.', 'メモリ：特定のプロジェクトについての事実や、変わるもの・期限のあるもの。'],
               ['A rule a script can check: a hook (an automatic check), not more text.', 'スクリプトで確認できるルール：文章を増やさず、フック（自動チェック）に。'],
             ],
           },
@@ -149,24 +149,24 @@ export const PANELS: PanelQ[] = [
             lead: ['Before and after a compact.', 'コンパクト（会話の要約）の前と後'],
             body: [
               'In one long session, ask Claude to update its notes before the context fills up, once or regularly. After the compact, ask it to catch up from the notes.',
-              '1つのセッションを長く使うなら、コンテキストがいっぱいになる前に（一度、または定期的に）メモを更新してもらう。コンパクトのあとは、メモを読んで追いついてもらう。',
+              '1つのセッションを長く使うなら、コンテキスト（Claude が一度に覚えていられる会話の量）がいっぱいになる前に、一度、または定期的に、メモを更新してもらう。コンパクトのあとは、メモを読んで状況を把握し直してもらう。',
             ],
           },
           {
-            lead: ['A good note', 'よいメモとは'],
+            lead: ['A good note', 'よいメモ'],
             body: ['says what is done, what is next, and which files to read first.', '終わったこと、次にやること、最初に読むべきファイルが書いてある。'],
           },
           {
             lead: ['Help it where it is weak.', '弱いところは手伝う'],
             body: [
               'AI ability is jagged: very strong in some places, weak in others. It is also not fully predictable: even on work it does well, once in a while it does something odd. People do that too.',
-              'AI の能力はでこぼこで、とても強いところと弱いところがある。完全には予測もできない。得意な作業でも、まれにおかしなことをする。人も同じ。',
+              'AI の能力はでこぼこで、とても強いところと弱いところがある。また、完全に予測できるものでもない。得意な作業でも、まれにおかしなことをする。人も同じ。',
             ],
           },
         ],
       },
     ],
-    foot: ['Hourly or weekly usage limits are a different question.', '1時間ごと・週ごとの使用量の上限は、また別の話。'],
+    foot: ['The plan’s usage limits (per 5 hours, per week) are a different question, not covered here.', '5時間ごと・週ごとの使用量の上限は別の問題なので、ここでは扱わない。'],
   },
   {
     question: [
@@ -182,7 +182,7 @@ export const PANELS: PanelQ[] = [
             lead: ['Ask for confidence.', '自信の度合いを聞く'],
             body: [
               'Claude often rates difficulty well, but not always, so I ask for a confidence level. It is trained to answer honestly, so this helps.',
-              'Claude は難しさをうまく見積もることが多いが、いつもではない。だから自信の度合いを聞く。正直に答えるよう訓練されているので、役に立つ。',
+              'Claude は難しさをうまく見積もることが多いが、いつもではない。だから自信の度合いを聞く。Claude は正直に答えるよう訓練されているので、この質問が役に立つ。',
             ],
           },
           {
@@ -193,21 +193,21 @@ export const PANELS: PanelQ[] = [
             lead: ['Four kinds of knowing.', '4種類の「知っている・知らない」'],
             body: [
               'Known knowns, known unknowns, unknown knowns, unknown unknowns: keep them in mind, for people and for agents.',
-              '知っていると自覚していること、知らないと自覚していること、知っているのに自覚していないこと、知らないことすら知らないこと。人にもエージェントにも当てはまる。',
+              '知っていると自覚していること、知らないと自覚していること、知っているのに自覚していないこと、知らないことすら知らないこと。人にもエージェントにも当てはまるので、この4つを意識しておく。',
             ],
           },
           {
             lead: ['Where my time goes.', '私の時間の使い方'],
             body: [
               'I write almost no code, and read maybe 1–5% of the code Claude writes. I review its test evidence (acceptance tests, end-to-end results), and spend much more time on design and architecture.',
-              'コードはほぼ書かず、Claude が書いたコードを読むのは1〜5%程度。見るのはテストの証拠（受け入れテスト、E2E の結果）で、設計やアーキテクチャには、もっと時間をかけて何度もレビューする。',
+              'コードはほぼ書かず、Claude が書いたコードを読むのは1〜5%程度。主に見るのはテストの証拠（受け入れテスト＝求めた動きになっているかの確認、E2E テスト＝実際の使い方どおりに最初から最後まで通す確認、の結果）。それよりずっと多くの時間を、設計やアーキテクチャに使う。',
             ],
           },
           {
             lead: ['Checks over text.', '文章よりチェック'],
             body: [
               'If a script can check a rule, I make it a hook. Rules written as text drift; checks don’t.',
-              'スクリプトで確認できるルールはフックにする。文章のルールはずれていくが、チェックはずれない。',
+              'スクリプトで確認できるルールはフックにする。文章のルールはだんだん守られなくなるが、自動チェックは変わらず効く。',
             ],
           },
         ],
@@ -228,7 +228,7 @@ export const PANELS: PanelQ[] = [
             lead: ['No single answer.', '唯一の正解はない'],
             body: [
               'A startup can take more risk. Medical software or self-driving cars need very low risk.',
-              'スタートアップは多めにリスクを取れる。医療や自動運転は、リスクをとても低く抑える必要がある。',
+              'スタートアップは多めにリスクを取れる。医療ソフトや自動運転車は、リスクをとても低く抑える必要がある。',
             ],
           },
           {
@@ -271,14 +271,14 @@ export const PANELS: PanelQ[] = [
             lead: ['Subagents.', 'サブエージェント'],
             body: [
               'A subagent often misses things because it has less context, so ask the main agent to pass on what the subagent needs.',
-              'サブエージェントは文脈が少ないので見落としやすい。必要な情報を渡すよう、メインのエージェントに頼む。',
+              'サブエージェント（Claude が作業の一部を任せる、別の Claude）は、渡される情報が少ないので見落としやすい。必要な情報を渡すよう、メインのエージェントに頼む。',
             ],
           },
           {
             lead: ['Several sessions.', '複数のセッション'],
             body: [
               'I keep task boards as local Markdown files that sessions read and update. Sometimes one session sends a message to another.',
-              'ローカルの Markdown ファイルでタスクボードを作り、各セッションが読んで更新する。あるセッションから別のセッションにメッセージを送ることもある。',
+              '手元のテキストファイル（Markdown）でタスクボードを作り、各セッションが読んで更新する。あるセッションから別のセッションにメッセージを送ることもある。',
             ],
           },
           {
@@ -295,7 +295,7 @@ export const PANELS: PanelQ[] = [
       '開発のしやすさとセキュリティを、どう両立していますか。プロンプトインジェクションへの備えや、サンドボックスの設定はどうしていますか。',
     ],
     topic: ['Security, prompt injection, sandboxes', 'セキュリティ、プロンプトインジェクション、サンドボックス'],
-    short: ['No single layer is enough. Limit the damage, notice fast, recover fast.', '1つの対策では足りない。被害を小さく、早く気づき、早く戻す。'],
+    short: ['No single layer is enough. Limit the damage, notice fast, recover fast.', '1つの対策では足りない。被害を小さく、早く気づき、早く元に戻す。'],
     groups: [
       {
         title: ['When you use Claude Code on your own machine', '自分のパソコンで Claude Code を使うとき'],
@@ -304,7 +304,7 @@ export const PANELS: PanelQ[] = [
             lead: ['Limit the blast radius.', '被害の範囲を小さく'],
             body: [
               'Give the agent only the access it needs: the folders, accounts and keys for this task (least privilege). For risky work, use a sandbox, a container or a separate machine.',
-              'エージェントには必要な権限だけを渡す（その作業に必要なフォルダ・アカウント・キーだけ。最小権限）。リスクの高い作業は、サンドボックス、コンテナ、別のマシンで。',
+              'エージェントには、その作業に必要なフォルダ・アカウント・キーだけを渡す（最小権限の原則）。リスクの高い作業は、外に影響しない隔離環境（サンドボックスやコンテナ）か、別のマシンで。',
             ],
           },
           {
@@ -312,34 +312,34 @@ export const PANELS: PanelQ[] = [
             body: ['Keep logs and history: Git for code, memsaga for Claude’s own files.', 'ログと履歴を残す。コードは Git、Claude 自身のファイルは memsaga。'],
           },
           {
-            lead: ['Recover fast.', '早く戻す'],
-            body: ['Backups, Git, and memsaga restore.', 'バックアップ、Git、memsaga の restore。'],
+            lead: ['Recover fast.', '早く元に戻す'],
+            body: ['Backups, Git, and memsaga restore.', 'バックアップ、Git、memsaga の復元（restore）。'],
           },
           {
-            lead: ['Honest limits.', '正直に言うと'],
+            lead: ['Honest limits.', '限界も正直に'],
             body: [
               'I mostly run locally. A few hooks block known dangerous commands, but they cannot catch everything: a command copied from a web page could still do harm. A permission classifier also checks risky steps, but it is not a guarantee.',
-              'ほとんどローカルで動かしている。既知の危険なコマンドはいくつかフックで止めているが、すべては防げない。Web ページからコピーしたコマンドが害を与えることもありうる。権限の自動判定も危険な操作を確認するが、保証ではない。',
+              'ほとんど自分のパソコン上で直接動かしている。既知の危険なコマンドはいくつかフックで止めているが、すべては防げない。Web ページからコピーしたコマンドが害を与えることもありうる。auto モードの分類器（操作の危険度を別のモデルが判定する仕組み）も確認するが、万全ではない。',
             ],
           },
         ],
       },
       {
-        title: ['When you build a product with an LLM inside', 'LLM を組み込んだプロダクトを作るとき'],
+        title: ['When you build a product with an LLM inside', 'LLM（Claude などの大規模言語モデル）を組み込んだプロダクトを作るとき'],
         items: [
           {
             lead: ['Prompt injection is like SQL injection.', 'プロンプトインジェクションは SQL インジェクションに似ている'],
-            body: ['Any text a user or a web page gives the model is untrusted.', 'ユーザーや Web ページからモデルに入るテキストは、すべて信頼できないものとして扱う。'],
+            body: ['Any text a user or a web page gives the model is untrusted.', 'プロンプトインジェクションは、AI が読む文章に命令をこっそり紛れ込ませる攻撃。SQL インジェクション（入力欄に命令を紛れ込ませる、昔からある攻撃）と同じく、ユーザーや Web ページからモデルに入るテキストは、すべて信頼できないものとして扱う。'],
           },
           {
             lead: ['The model is not the gate.', 'モデルを門番にしない'],
             body: [
               'Check access outside the model: every action is checked against the user’s own permissions, the same as without AI. Sensitive APIs and databases are never reachable just because the model asked.',
-              'アクセスの確認はモデルの外で行う。すべての操作を、そのユーザー自身の権限で確認する（AI がない場合と同じ）。モデルが頼んだからといって、重要な API やデータベースに届いてはいけない。',
+              'アクセスの確認はモデルの外で行う。すべての操作を、そのユーザー自身の権限で確認する（AI がない場合と同じ）。モデルが頼んだというだけで、機密性の高い API やデータベースにアクセスできてはいけない。',
             ],
           },
           {
-            lead: ['Small tools, human approval.', '道具は最小限、重要な操作は人が承認'],
+            lead: ['Least access for tools; people approve big actions.', 'ツールの権限は最小限、重要な操作は人が承認'],
             body: [
               'Give the model’s tools the least access they need, and ask a person before high-impact actions.',
               'モデルが使うツールには最小限の権限だけを与え、影響の大きい操作の前には人に確認する。',
@@ -357,7 +357,7 @@ export const PANELS: PanelQ[] = [
     topic: ['Tokens and cost', 'トークンとコスト'],
     short: [
       'Yes: different models and effort levels for different tasks. Two more habits:',
-      'はい。作業によって、モデルや思考の深さ（effort）を使い分ける。ほかに2つ：',
+      'はい。作業によって、モデルや思考の深さ（effort）を使い分ける。ほかに心がけていることが2つ：',
     ],
     groups: [
       {
@@ -366,7 +366,7 @@ export const PANELS: PanelQ[] = [
             lead: ['Use the prompt cache.', 'プロンプトキャッシュを活かす'],
             body: [
               'Reading context from the cache costs about a tenth of normal input, or less. On a Claude subscription, Claude Code keeps the main conversation’s cache for an hour; subagents get five minutes. So don’t restart sessions for no reason.',
-              'キャッシュから読むコンテキストは、通常の入力の約10分の1以下の料金。Claude のサブスクリプションでは、Claude Code はメインの会話のキャッシュを1時間、サブエージェントは5分保持する。むやみにセッションを作り直さない。',
+              'キャッシュ（直前に送った内容を一時的に覚えておく仕組み）から読むコンテキストは、通常の入力の約10分の1、またはそれ以下の料金。Claude のサブスクリプションでは、Claude Code のメインの会話のキャッシュは1時間、サブエージェントのキャッシュは5分保持される。だから、むやみにセッションを作り直さない。',
             ],
           },
           {
@@ -380,8 +380,8 @@ export const PANELS: PanelQ[] = [
       },
     ],
     foot: [
-      'Cache times: Claude Code docs, “Prompt caching” (28 Nov 2026). With an API key or extra usage, both are five minutes.',
-      'キャッシュ時間の出典：Claude Code ドキュメント「Prompt caching」（2026年11月28日時点）。API キーや追加の使用量では、どちらも5分。',
+      'Cache times: Claude Code docs, “Prompt caching” (28 Nov 2026). With an API key, usage credits beyond the plan, or a cloud provider, the main conversation and subagents both get five minutes.',
+      'キャッシュ時間の出典：Claude Code ドキュメント「Claude Code がプロンプトキャッシュを使用する方法」（2026年11月28日時点）。API キー、使用量クレジット（プランの上限を超えた分）、クラウドプロバイダー経由では、メインの会話もサブエージェントも5分。',
     ],
   },
   {
@@ -398,14 +398,14 @@ export const PANELS: PanelQ[] = [
             lead: ['My computers.', '自分のパソコン'],
             body: [
               'One private GitHub repository. On another Mac: copy it once, run one restore command, and CLAUDE.md, skills and memory are back. An edit on GitHub, even from a phone, comes back to the file Claude Code reads.',
-              '非公開の GitHub リポジトリ1つ。別の Mac では、一度コピーして復元コマンドを1回実行すれば、CLAUDE.md・スキル・メモリが戻る。GitHub での編集（スマホからでも）も、Claude Code が読むファイルに反映される。',
+              '非公開の GitHub リポジトリ1つにまとめている。別の Mac では、リポジトリをコピー（clone）して復元コマンドを1回実行するだけで、CLAUDE.md・スキル・メモリが戻る。GitHub での編集（スマホからでも）も、Claude Code が読むファイルに反映される。',
             ],
           },
           {
             lead: ['My two accounts.', '自分の2つのアカウント'],
             body: [
               'Two Claude Code accounts on one Mac share one CLAUDE.md, skills and memory (my Mac app CodeV links them). memsaga records both and labels each change with its account.',
-              '1台の Mac で2つの Claude Code アカウントが、同じ CLAUDE.md・スキル・メモリを使う（自作の Mac アプリ CodeV でリンク）。memsaga は両方を記録し、変更ごとにアカウント名を付ける。',
+              '1台の Mac で2つの Claude Code アカウントが、同じ CLAUDE.md・スキル・メモリを使う（自作の Mac アプリ CodeV でつないでいる）。memsaga は両方を記録し、変更ごとにアカウント名を付ける。',
             ],
           },
           {
@@ -418,15 +418,15 @@ export const PANELS: PanelQ[] = [
           {
             lead: ['Across many repositories: plugins.', '複数のリポジトリにまたがるなら：プラグイン'],
             body: [
-              'A Claude Code plugin bundles skills, and also commands and hooks. Publish it from a Git repository as a marketplace; teammates install it. A project can list the marketplace in its shared settings, so teammates are offered it.',
-              'Claude Code のプラグインは、スキルやコマンド、フックをまとめたもの。Git リポジトリからマーケットプレイスとして公開し、メンバーがインストールする。プロジェクトの共有設定にマーケットプレイスを書いておけば、メンバーに案内される。',
+              'A Claude Code plugin bundles skills, and also commands and hooks. Publish it from a Git repository as a marketplace; teammates install it. A project can list the marketplace in its shared settings, so it is registered for each teammate (each still installs the plugin).',
+              'Claude Code のプラグインは、スキルやコマンド、フックをまとめたもの。Git リポジトリからマーケットプレイス（プラグインの配布元・一覧）として公開し、メンバーがインストールする。プロジェクトの共有設定にマーケットプレイスを書いておけば、メンバーの環境にも登録される（インストールは各自）。',
             ],
           },
           {
             lead: ['Team and Enterprise plans.', 'Team・Enterprise プラン'],
             body: [
               'An owner can install a plugin for everyone, or make it required; members can publish a skill to the organisation.',
-              'オーナーはプラグインを全員にインストールしたり、必須にしたりできる。メンバーはスキルを組織に公開できる。',
+              'オーナーはプラグインを全員にインストールしたり、必須にしたりできる。メンバーはスキルを組織内で共有できる。',
             ],
           },
         ],
