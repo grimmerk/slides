@@ -5,9 +5,23 @@
 #     which plain HTTP clients and crawlers treat as a working page.
 #   - llms.txt: an index for agents, pointing at the static HTML export of each deck.
 #   - CNAME, .nojekyll.
+#   - The site title: open-slide hard-codes <title>open-slide</title> in its index.html and has
+#     no setting for it, and link previews (Discord, Slack, X) read that title without running
+#     JavaScript. Replace it here, before the copies below. A deck page still sets its own
+#     title from JavaScript once loaded.
 set -euo pipefail
 DIST=${1:-dist}
 DOMAIN=${2:-slides.grimmer.io}
+SITE_TITLE="Grimmer's slides"
+SITE_DESC="Talk slides by Grimmer (Grimmer Kang): Claude Code, memsaga and developer tools."
+
+grep -q '<title>open-slide</title>' "$DIST/index.html" || {
+  echo "pages-extras: <title>open-slide</title> not found in $DIST/index.html; open-slide changed its template" >&2
+  exit 1
+}
+HEAD_TAGS="<title>$SITE_TITLE</title>\n    <meta name=\"description\" content=\"$SITE_DESC\" />\n    <meta property=\"og:site_name\" content=\"$SITE_TITLE\" />\n    <meta property=\"og:title\" content=\"$SITE_TITLE\" />\n    <meta property=\"og:description\" content=\"$SITE_DESC\" />"
+sed -i.bak "s|<title>open-slide</title>|$HEAD_TAGS|" "$DIST/index.html"
+rm -f "$DIST/index.html.bak"
 
 cp "$DIST/index.html" "$DIST/404.html"
 mkdir -p "$DIST/s"
