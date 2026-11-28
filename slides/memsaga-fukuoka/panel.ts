@@ -116,7 +116,10 @@ export const PANELS: PanelQ[] = [
           },
           {
             lead: ['Who may change what.', '誰が何を変えてよいか'],
-            body: ['Memory and skills: Claude edits and tells me. CLAUDE.md waits for my OK.', 'メモリとスキルは Claude が編集して報告。CLAUDE.md は私の OK を待つ。'],
+            body: [
+              'Memory and skills: Claude edits and tells me. CLAUDE.md waits for my OK: a wrong line there is easy to undo, but it loads in every session and nobody notices it.',
+              'メモリとスキルは Claude が編集して報告。CLAUDE.md は私の OK を待つ。CLAUDE.md の1行の間違いは簡単に戻せるが、すべてのセッションで読まれ、しかも誰も気づかないから。',
+            ],
           },
           {
             lead: ['What goes where (my rule of thumb).', '何をどこに（私の目安）'],
@@ -144,8 +147,8 @@ export const PANELS: PanelQ[] = [
           {
             lead: ['Note files carry the work.', '作業はメモファイルが引き継ぐ'],
             body: [
-              'Important points go in. What Claude can learn again by reading the code can stay out. Decide this together with Claude.',
-              '大事な点は書く。コードを読めばわかることは書かなくてよい。何を残すかは Claude と一緒に決める。',
+              'Important points go in. What Claude can learn again by reading the code can stay out. What the code cannot show (what was tried and dropped, and why) is exactly what the notes are for. Decide the rest together with Claude.',
+              '大事な点は書く。コードを読めばわかることは書かなくてよい。コードからはわからないこと（試してやめたこと、その理由）こそ、メモに書く。それ以外は Claude と一緒に決める。',
             ],
           },
           {
@@ -211,6 +214,13 @@ export const PANELS: PanelQ[] = [
             body: [
               'If a script can check a rule, I make it a hook. Rules written as text drift; checks don’t.',
               'スクリプトで確認できるルールはフックにする。文章のルールはだんだん守られなくなるが、自動チェックは変わらず効く。',
+            ],
+          },
+          {
+            lead: ['Before handing a task over.', '任せる前に聞くこと'],
+            body: [
+              'A question I find useful: what would tell it that it got the answer wrong? If nothing would, expect to stay in the loop, however capable the model is.',
+              '役に立つ問い：もし間違っていたら、何がそれを教えてくれるか。何もないなら、モデルがどれだけ優秀でも、人が関わり続けることになる。',
             ],
           },
         ],
