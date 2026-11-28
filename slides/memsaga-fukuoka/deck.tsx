@@ -6,6 +6,7 @@ import matchapackIcon from './assets/matchapack-icon.png';
 import matchapackQr from './assets/matchapack-qr.svg';
 import memsagaQr from './assets/memsaga-qr.svg';
 import slidesQr from './assets/slides-qr.svg';
+import { PANELS, type PanelQ, circled, panelNote } from './panel';
 
 // memsaga talk, Fukuoka Claude Meetup (2026-11-29), at /s/memsaga-fukuoka: one deck, two languages.
 // It opens in Japanese (what is shown on stage; the speaker talks in English).
@@ -603,6 +604,9 @@ export function buildDeck(defaultLang: Lang) {
           <br />
           {t('These slides:', 'このスライド：')} <A href={slidesUrl}>{slidesUrl.replace('https://', '')}</A>
         </p>
+        <p style={{ fontSize: 26, color: muted, margin: '20px 0 0' }}>
+          {t('After the talk:', 'このあと：')} <PageLink to={Contents}>{t('my answers to the panel questions, and an appendix', '座談会の質問への回答と付録')}</PageLink>
+        </p>
       </div>
       <div style={{ width: 340, paddingTop: 150, textAlign: 'center' }}>
         <img src={memsagaQr} alt="QR code for memsaga.grimmer.io" style={{ width: 320, height: 320, imageRendering: 'pixelated' }} />
@@ -839,41 +843,6 @@ export function buildDeck(defaultLang: Lang) {
     </Content>
   );
 
-  const Rule = ({ name, children }: { name: ReactNode; children: ReactNode }) => (
-    <div style={{ marginBottom: 18 }}>
-      <div style={{ fontSize: 29, fontWeight: 800 }}>{name}</div>
-      <div style={{ fontSize: 26, color: muted, marginTop: 4, lineHeight: 1.4 }}>{children}</div>
-    </div>
-  );
-
-  // Panel question 2 (second half): how do you review the memory and CLAUDE.md Claude rewrites,
-  // and what goes into CLAUDE.md, memory and skills? The author's own rules of thumb.
-  const PanelWhatGoesWhere: Page = () => (
-    <Content eyebrow={t('Appendix · For the panel', '付録 · 座談会用')} heading={t('What goes where, and how I review it', '何をどこに書くか、どうレビューするか')}>
-      <div style={{ display: 'flex', gap: 40, marginTop: 40, alignItems: 'stretch' }}>
-        <Card title={t('What goes where (my rule of thumb)', '何をどこに（私の目安）')}>
-          <div style={{ marginTop: 6 }}>
-            <Rule name="CLAUDE.md">{t('Rules that must hold in every session. Keep it short: it is read every time.', 'すべてのセッションで守るべきルール。毎回読まれるので短く。')}</Rule>
-            <Rule name={t('Skills', 'スキル')}>{t('Steps for one kind of task, loaded only when needed.', 'ある種類の作業の手順。必要なときだけ読み込まれる。')}</Rule>
-            <Rule name={t('Memory', 'メモリ')}>{t('Facts about one project, and anything that changes or expires.', '1つのプロジェクトについての事実や、変わるもの・期限があるもの。')}</Rule>
-            <Rule name={t('A hook (an automatic check)', 'フック（自動チェック）')}>{t('A rule a script can check. Do not add more text for it.', 'スクリプトで確認できるルール。文章を増やさず、チェックにする。')}</Rule>
-          </div>
-        </Card>
-        <Card title={t('How I review it', 'どうレビューするか')} strong>
-          <div style={{ marginTop: 6 }}>
-            <Item mark="1" color={teal}>{t('Claude Code edits memory and skills, then tells me. CLAUDE.md waits for my OK.', 'メモリとスキルは Claude Code が編集して報告。CLAUDE.md は私の OK を待つ。')}</Item>
-            <Item mark="2" color={teal}>{t('When something looks off, the history shows what changed, in which session, and lets me undo it.', 'おかしいと思ったら、何が、どのセッションで変わったかを履歴で確認し、元に戻せる。')}</Item>
-            <Item mark="3" color={teal}>{t('For the why, Claude Code reads that session’s saved conversation (kept 30 days by default in the terminal), so it can explain any change.', '理由は、Claude Code がそのセッションの保存された会話（ターミナルではデフォルトで30日保存）を読んで説明してくれる。')}</Item>
-            <Item mark="4" color={teal}>{t('Now and then, a tidy-up session: merge duplicates, delete stale notes.', 'ときどき整理用のセッション：重複をまとめ、古いメモを消す。')}</Item>
-          </div>
-        </Card>
-      </div>
-    </Content>
-  );
-
-  // Panel question 9 (second half): sharing skills and settings across a team or several machines.
-  // Team options per Anthropic's docs, 2026-11-28 (code.claude.com skills, memory, managed-settings;
-  // claude.com/docs plugins and skills).
   // A bullet with a bold lead-in, so each point can be found at a glance.
   const Pt = ({ lead, children }: { lead: ReactNode; children: ReactNode }) => (
     <div style={{ display: 'flex', gap: 12, marginTop: 14, fontSize: 27, lineHeight: 1.4 }}>
@@ -882,37 +851,6 @@ export function buildDeck(defaultLang: Lang) {
         <b>{lead}</b> <span style={{ color: muted }}>{children}</span>
       </div>
     </div>
-  );
-
-  const NumTitle = ({ n, children }: { n: string; children: ReactNode }) => (
-    <span style={{ display: 'flex', gap: 14, alignItems: 'center' }}>
-      <Num n={n} color={teal} />
-      {children}
-    </span>
-  );
-
-  const PanelSharing: Page = () => (
-    <Content eyebrow={t('Appendix · For the panel', '付録 · 座談会用')} heading={t('Sharing skills and settings', 'スキルと設定の共有')}>
-      <div style={{ display: 'flex', gap: 30, marginTop: 40, alignItems: 'stretch' }}>
-        <Card title={<NumTitle n="1">{t('My computers', '自分のパソコン')}</NumTitle>}>
-          <Pt lead={t('One private repository', '非公開のリポジトリ1つ：')}>{t('on GitHub holds the history.', 'GitHub 上で履歴を保存。')}</Pt>
-          <Pt lead={t('Another Mac:', '別の Mac：')}>{t('copy it once, run one restore command, and CLAUDE.md, skills and memory are back.', '一度コピーして復元コマンドを1回実行すれば、CLAUDE.md・スキル・メモリが戻る。')}</Pt>
-          <Pt lead={t('From a phone:', 'スマホから：')}>{t('an edit on GitHub comes back to the file Claude Code reads.', 'GitHub での編集が、Claude Code の読むファイルに反映される。')}</Pt>
-        </Card>
-        <Card title={<NumTitle n="2">{t('My two accounts', '自分の2つのアカウント')}</NumTitle>}>
-          <Pt lead={t('Shared files:', '共有ファイル：')}>{t(
-            <>two Claude Code accounts on one Mac use one CLAUDE.md, skills and memory; my Mac app <A href={URL_CODEV}>CodeV</A> links them.</>,
-            <>1台の Mac で2つの Claude Code アカウントが、同じ CLAUDE.md・スキル・メモリを使う。自作の Mac アプリ <A href={URL_CODEV}>CodeV</A> でリンク。</>,
-          )}</Pt>
-          <Pt lead={t('One history:', '履歴は1つ：')}>{t('memsaga records both and labels each change with its account.', 'memsaga が両方を記録し、変更ごとにアカウント名を付ける。')}</Pt>
-        </Card>
-        <Card title={<NumTitle n="3">{t('A team', 'チーム')}</NumTitle>}>
-          <Pt lead={t('In the project:', 'プロジェクトに：')}>{t('CLAUDE.md (or AGENTS.md) and skills in the repository; everyone’s Claude Code reads them.', 'リポジトリに CLAUDE.md（または AGENTS.md）とスキルを置けば、全員の Claude Code が読む。')}</Pt>
-          <Pt lead={t('Claude app (Team, Enterprise):', 'Claude アプリ（Team・Enterprise）：')}>{t('publish a skill to the organisation.', 'スキルを組織に公開できる。')}</Pt>
-          <Pt lead={t('Plugins:', 'プラグイン：')}>{t('an owner can install one for everyone.', 'オーナーが全員にインストールできる。')}</Pt>
-        </Card>
-      </div>
-    </Content>
   );
 
   const Stat = ({ n, label }: { n: string; label: ReactNode }) => (
@@ -978,6 +916,87 @@ export function buildDeck(defaultLang: Lang) {
     </Content>
   );
 
+  // ---------- panel answers (after the talk) ----------
+
+  const PanelPoint = ({ i, item }: { i: number; item: PanelQ['groups'][number]['items'][number] }) => (
+    <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start', marginBottom: 20 }}>
+      <span style={{ fontSize: 30, fontWeight: 800, color: teal, lineHeight: 1.2, flex: 'none' }}>{circled(i)}</span>
+      <div style={{ lineHeight: 1.42 }}>
+        <span style={{ fontSize: 27, fontWeight: 800 }}>{t(item.lead[0], item.lead[1])}</span>
+        {item.body && <span style={{ fontSize: 24, color: muted }}> {t(item.body[0], item.body[1])}</span>}
+        {item.sub && (
+          <div style={{ margin: '6px 0 0', fontSize: 23, color: muted }}>
+            {item.sub.map((x) => (
+              <div key={x[0]} style={{ display: 'flex', gap: 10, marginTop: 3 }}>
+                <span style={{ color: teal, flex: 'none' }}>•</span>
+                <span>{t(x[0], x[1])}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+
+  const PanelPage = ({ p, n }: { p: PanelQ; n: number }) => {
+    let i = 0;
+    const two = p.groups.length > 1;
+    return (
+      <Content eyebrow={t(`Panel · Q${n} of ${PANELS.length}`, `座談会 · Q${n}／${PANELS.length}`)} heading={t(p.question[0], p.question[1])} headingSize={40}>
+        <p style={{ fontSize: 32, fontWeight: 700, color: 'var(--osd-accent)', margin: '22px 0 0', lineHeight: 1.4 }}>{t(p.short[0], p.short[1])}</p>
+        <div style={two ? { display: 'flex', gap: 64, marginTop: 26 } : { display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', columnGap: 64, marginTop: 26 }}>
+          {p.groups.map((g) => (
+            <div key={g.items[0].lead[0]} style={two ? { flex: 1 } : { display: 'contents' }}>
+              {g.title && <div style={{ fontSize: 26, fontWeight: 800, color: teal, marginBottom: 14 }}>{t(g.title[0], g.title[1])}</div>}
+              {g.items.map((it) => (
+                <PanelPoint key={it.lead[0]} i={i++} item={it} />
+              ))}
+            </div>
+          ))}
+        </div>
+        {p.foot && <p style={{ fontSize: 21, color: soft, margin: '4px 0 0' }}>{t(p.foot[0], p.foot[1])}</p>}
+      </Content>
+    );
+  };
+
+  const panelPages: Page[] = PANELS.map((p, idx) => {
+    const P: Page = () => <PanelPage p={p} n={idx + 1} />;
+    return P;
+  });
+
+  // Right after the talk: where to find the panel answers and the appendix.
+  const ContentsRow = ({ to, children }: { to: Page; children: ReactNode }) => (
+    <div style={{ display: 'flex', gap: 16, fontSize: 26, lineHeight: 1.35, marginBottom: 12 }}>
+      <span style={{ fontFamily: mono, color: soft, width: 64, flex: 'none' }}>p.{pages.indexOf(to) + 1}</span>
+      <PageLink to={to}>{children}</PageLink>
+    </div>
+  );
+
+  const Contents: Page = () => (
+    <Content eyebrow={t('After the talk', 'このあと')} heading={t('Also in these slides', 'このスライドのほかの内容')}>
+      <div style={{ display: 'flex', gap: 60, marginTop: 40 }}>
+        <div style={{ flex: 1.15 }}>
+          <div style={{ fontSize: 30, fontWeight: 800, marginBottom: 18 }}>{t('My answers to the panel questions', '座談会の質問への回答')}</div>
+          {PANELS.map((p, idx) => (
+            <ContentsRow key={p.topic[0]} to={panelPages[idx]}>
+              Q{idx + 1}. {t(p.topic[0], p.topic[1])}
+            </ContentsRow>
+          ))}
+        </div>
+        <div style={{ flex: 1 }}>
+          <div style={{ fontSize: 30, fontWeight: 800, marginBottom: 18 }}>{t('Appendix', '付録')}</div>
+          <ContentsRow to={Surfaces}>{t('Which Claude reads which place', 'どの Claude がどこを読むか')}</ContentsRow>
+          <ContentsRow to={ProjectFiles}>{t('Project files and your own files', 'プロジェクトのファイルと自分のファイル')}</ContentsRow>
+          <ContentsRow to={WhatGoesIn}>{t('What memsaga keeps', 'memsaga が記録するもの')}</ContentsRow>
+          <ContentsRow to={OneRecord}>{t('One record, in full', '記録1件の中身')}</ContentsRow>
+          <ContentsRow to={NeedIt}>{t('Do you need memsaga?', 'memsaga は必要？')}</ContentsRow>
+          <ContentsRow to={Numbers}>{t('Two months of my own data', '2か月分の自分のデータ')}</ContentsRow>
+          <ContentsRow to={OneMoreThing}>{t('Two more side projects: matchapack, CodeV', 'ほかの個人プロジェクト：matchapack、CodeV')}</ContentsRow>
+        </div>
+      </div>
+    </Content>
+  );
+
   const ThankYou: Page = () => (
     <div lang={lang} style={{ ...fill, ...jaBreak(), display: 'flex', alignItems: 'center', padding: `0 ${PAD}px`, gap: 100 }}>
       <div style={{ flex: 1 }}>
@@ -1010,13 +1029,14 @@ export function buildDeck(defaultLang: Lang) {
     Story,
     Changed,
     Close,
+    // After the talk: what else is here, then the panel answers, then the appendix.
+    Contents,
+    ...panelPages,
     Surfaces,
     ProjectFiles,
     WhatGoesIn,
     OneRecord,
     NeedIt,
-    PanelWhatGoesWhere,
-    PanelSharing,
     Numbers,
     OneMoreThing,
     // The end of the deck, so skimming past the appendix lands here, not on a side project.
@@ -1080,16 +1100,17 @@ It is a seatbelt. I rarely need it, but I drive differently because it is there.
 Today's theme is systems that don't break when you hand work to Claude.
 My system is simple. I can see every change, and undo any change. So I can hand the work over.
 You don't need my tool for this. Any Git history of these files helps.
+The slides also have my answers to today's panel questions, and an appendix.
 Thank you.
 ありがとうございました。
 (Arigatou gozaimashita.)`,
+    `After the talk: what else is in the slides. During the panel, go from here to the question being asked (page numbers listed).`,
+    ...PANELS.map((p, i) => panelNote(p, i + 1)),
     `Appendix, for the panel and questions. Which Claude reads which place.`,
     `Appendix, for questions only. Project files versus your own files, as folders.`,
     `Appendix, for questions only. What memsaga keeps, next to ~/.claude.`,
     `Appendix, for questions only. One commit, with its trailers.`,
     `Appendix, for questions only.`,
-    `Appendix, for panel question 2: reviewing memory and CLAUDE.md; what goes where.`,
-    `Appendix, for panel question 9: sharing skills and settings across machines and a team.`,
     `Appendix, for questions only.`,
     `Appendix, not presented: other side projects, for people browsing the slides later.`,
     `The end of the deck: a thank-you page, so skimming past the appendix ends here.`,
