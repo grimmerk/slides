@@ -9,7 +9,7 @@ import slidesQr from './assets/slides-qr.svg';
 import { PANELS, type PanelQ, circled, panelNote } from './panel';
 
 // memsaga talk, Fukuoka Claude Meetup (2026-11-29), at /s/memsaga-fukuoka: one deck, two languages.
-// It opens in Japanese (what is shown on stage; the speaker talks in English).
+// It opens in English (index.tsx); on stage it was shown in Japanese while the speaker talked in English.
 // (/s/memsaga-ja, an earlier Japanese-only URL, redirects here: scripts/pages-extras.sh.)
 // Every visible string goes through t(en, ja); a missing ja falls back to the English.
 // Each deck opens in its own language (or ?lang=en|ja) and switches in place with the EN / 日本語
