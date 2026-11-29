@@ -39,7 +39,7 @@ export const PANELS: PanelQ[] = [
             lead: ['A checklist from the user’s side.', 'ユーザー視点のチェックリスト'],
             body: [
               'Before the work, list the user flows and scenarios that must work. Claude can draft it; a person checks it.',
-              '作業の前に、必ず動かなければならない、ユーザーの操作の流れやシナリオを書き出す。下書きは Claude に任せてよいが、確認は人がする。',
+              '作業の前に、必ず動かなければならないユーザーの操作の流れやシナリオを書き出す。下書きは Claude に任せてよいが、確認は人がする。',
             ],
           },
           {
@@ -69,7 +69,7 @@ export const PANELS: PanelQ[] = [
             lead: ['A second checker.', '別の確認役'],
             body: [
               'The one that built it knows what it meant, so it reads what it meant, not what it wrote. Use a separate session or another agent for the final check. Asking it to step back first helps, but does not replace a fresh reader.',
-              '作った本人は自分の意図を知っているので、書いたものではなく、意図を読んでしまう。最終確認は別のセッションや別のエージェントに。先に一歩引いて見直してもらうのも役に立つが、新しい目の代わりにはならない。',
+              '作った本人は自分の意図を知っているので、書いたものではなく、意図を読んでしまう。最終確認は別のセッションや別のエージェントに。作った本人に先に一歩引いて見直してもらうのも役に立つが、第三者の目の代わりにはならない。',
             ],
           },
           {
@@ -152,10 +152,10 @@ export const PANELS: PanelQ[] = [
             ],
           },
           {
-            lead: ['Before and after a compact.', 'コンパクト（会話の要約）の前と後'],
+            lead: ['Before and after a compact.', '会話の圧縮（/compact）の前と後'],
             body: [
               'In one long session, ask Claude to update its notes before the context fills up, once or regularly. After the compact, ask it to catch up from the notes.',
-              '1つのセッションを長く使うなら、コンテキスト（Claude が一度に覚えていられる会話の量）がいっぱいになる前に、一度、または定期的に、メモを更新してもらう。コンパクトのあとは、メモを読んで状況を把握し直してもらう。',
+              '1つのセッションを長く使うなら、コンテキストウィンドウ（Claude が一度に扱える量）がいっぱいになる前に、一度、または定期的に、メモを更新してもらう。圧縮のあとは、メモを読んで状況を把握し直してもらう。',
             ],
           },
           {
@@ -206,7 +206,7 @@ export const PANELS: PanelQ[] = [
             lead: ['Where my time goes.', '私の時間の使い方'],
             body: [
               'I write almost no code, and read maybe 1–5% of the code Claude writes. I review its test evidence (acceptance tests, end-to-end results), and spend much more time on design and architecture.',
-              'コードはほぼ書かず、Claude が書いたコードを読むのは1〜5%程度。主に見るのはテストの証拠（受け入れテスト＝求めた動きになっているかの確認、E2E テスト＝実際の使い方どおりに最初から最後まで通す確認、の結果）。それよりずっと多くの時間を、設計やアーキテクチャに使う。',
+              'コードはほぼ書かず、Claude が書いたコードを読むのは1〜5%程度。主に見るのはテストの結果（受け入れテスト：求めた動きになっているかの確認／E2E テスト：実際の使い方どおりに最初から最後まで通す確認）。それよりずっと多くの時間を、設計やアーキテクチャに使う。',
             ],
           },
           {
@@ -220,7 +220,7 @@ export const PANELS: PanelQ[] = [
             lead: ['Before handing a task over.', '任せる前に聞くこと'],
             body: [
               'A question I find useful: what would tell it that it got the answer wrong? If nothing would, expect to stay in the loop, however capable the model is.',
-              '役に立つ問い：もし間違っていたら、何がそれを教えてくれるか。何もないなら、モデルがどれだけ優秀でも、人が関わり続けることになる。',
+              '役に立つ問い：Claude が間違えたとき、それに自分で気づける手がかり（テストなど）はあるか。なければ、モデルがどれだけ優秀でも、人が関わり続けることになる。',
             ],
           },
         ],
@@ -251,8 +251,8 @@ export const PANELS: PanelQ[] = [
           {
             lead: ['How detailed a plan?', '計画をどこまで細かく？'],
             body: [
-              'Look at three things: impact, effort, and how sure I am. Take the highest of the three, never the average. The heavier the decision, the more detailed the plan and the review.',
-              '影響の大きさ、作業量、確信度の3つを見る。平均ではなく、いちばん重いものに合わせる。重い判断ほど、計画もレビューも細かくする。',
+              'Look at three things: impact, effort, and how unsure I am. Take the highest of the three, never the average. The heavier the decision, the more detailed the plan and the review.',
+              '影響の大きさ、作業量、不確かさの3つを見る。平均ではなく、いちばん重いものに合わせる。重い判断ほど、計画もレビューも細かくする。',
             ],
           },
           {
@@ -263,7 +263,7 @@ export const PANELS: PanelQ[] = [
             lead: ['One-way or two-way door?', '一方通行か、引き返せるか（one-way / two-way door）'],
             body: [
               'Amazon’s way to ask whether a decision can be undone. Ask two questions: can I undo it cheaply? And if it is wrong, what would tell me, and how soon? A cheap undo that nobody would notice is a one-way door in disguise.',
-              'Amazon の言い方で、その判断を取り消せるかを問う。聞くことは2つ：安く取り消せるか。間違っていたら、何が、どれくらい早く教えてくれるか。取り消しは簡単でも誰も気づかないなら、それは姿を変えた一方通行のドア。',
+              '判断を取り消せるかどうかで分ける、Amazon の考え方。聞くことは2つ：簡単に取り消せるか。間違っていたら、何が、どれくらい早く教えてくれるか。取り消しは簡単でも、間違いに誰も気づかないなら、実質は一方通行のドア。',
             ],
           },
           {
@@ -399,7 +399,7 @@ export const PANELS: PanelQ[] = [
             lead: ['Load only what is needed.', '必要なものだけ読み込む'],
             body: [
               'Keep what loads every time short, and point to the details: CLAUDE.md links to longer documents, MEMORY.md is only an index, and a skill keeps extra material in separate files. Now and then, have Claude write a short summary or a table of contents of long material. The details are read only when a task needs them. The idea is called progressive disclosure.',
-              '毎回読み込まれるものは短くして、詳細の場所を示す。CLAUDE.md は長い資料へのリンク、MEMORY.md は目次だけ、スキルは補足を別ファイルに。長い資料は、ときどき Claude に短い要約や目次を作ってもらう。詳細は、作業で必要になったときだけ読まれる。「段階的な開示」（progressive disclosure）と呼ばれる考え方。',
+              '毎回読み込まれるものは短くして、詳細の場所を示す。CLAUDE.md からは長い資料にリンクし、MEMORY.md は目次だけにし、スキルの補足は別ファイルに分ける。長い資料は、ときどき Claude に短い要約や目次を作ってもらう。詳細は、作業で必要になったときだけ読まれる。「段階的開示」（progressive disclosure）と呼ばれる考え方。',
             ],
           },
         ],
@@ -407,7 +407,7 @@ export const PANELS: PanelQ[] = [
     ],
     foot: [
       'Cache times: Claude Code docs, “Prompt caching” (28 Nov 2026). With an API key, usage credits beyond the plan, or a cloud provider, the main conversation and subagents both get five minutes.',
-      'キャッシュ時間の出典：Claude Code ドキュメント「Claude Code がプロンプトキャッシュを使用する方法」（2026年11月28日時点）。API キー、使用量クレジット（プランの上限を超えた分）、クラウドプロバイダー経由では、メインの会話もサブエージェントも5分。',
+      'キャッシュ時間の出典：Claude Code ドキュメント「Claude Code がプロンプトキャッシュを使用する方法」（2026年11月28日時点）。API キー、使用クレジット（プランの上限を超えた分）、クラウドプロバイダー経由では、メインの会話もサブエージェントも5分。',
     ],
   },
   {
