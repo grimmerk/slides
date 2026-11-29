@@ -1122,6 +1122,7 @@ Today's theme is systems that don't break when you hand work to Claude.
 My system is simple. I can see every change, and undo any change. So I can hand the work over.
 You don't need my tool for this. Any Git history of these files helps.
 The slides also have my answers to today's panel questions, and an appendix.
+(Optional, ~10s, only if time: type 2 5 Enter to jump to page 25, say the matcha line there, then type 8 Enter to come back.)
 Thank you.
 ありがとうございました。
 (Arigatou gozaimashita.)`,
@@ -1133,7 +1134,12 @@ Thank you.
     `Appendix, for questions only. One commit, with its trailers.`,
     `Appendix, for questions only.`,
     `Appendix, for questions only.`,
-    `Appendix, not presented: other side projects, for people browsing the slides later.`,
+    `Optional, ~10s, only if time (from page 8: type 2 5 Enter). No install commands, no numbers.
+One more thing, since matcha comes from Japan: my other side project is called matchapack.
+It saves disk space for JavaScript projects. That's all.
+(Shorter: "And since matcha comes from Japan, one more side project: matchapack. Details are in the slides.")
+Then type 8 Enter to go back to page 8, and say: Thank you. ありがとうございました。
+Otherwise this page is not presented: it is for people browsing the slides later.`,
     `The end of the deck: a thank-you page, so skimming past the appendix ends here.`,
   ];
 
