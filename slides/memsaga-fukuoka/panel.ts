@@ -478,8 +478,9 @@ export function panelNote(p: PanelQ, n: number): string {
   for (const g of p.groups) {
     if (g.title) lines.push(`[${g.title[0]}]`);
     for (const it of g.items) {
-      const sub = it.sub ? ` ${it.sub.map((s) => s[0]).join('; ')}.` : '';
-      lines.push(`${circled(i)} ${it.lead[0]} ${it.body ? it.body[0] : ''}${sub}`.replace(/\s+/g, ' ').trim());
+      lines.push(`${circled(i)} ${it.lead[0]} ${it.body ? it.body[0] : ''}`.replace(/\s+/g, ' ').trim());
+      // One line per sub-point, with a middle dot (a leading "-" or "*" would become a Markdown list).
+      for (const x of it.sub ?? []) lines.push(`   · ${x[0]}`);
       i++;
     }
   }
