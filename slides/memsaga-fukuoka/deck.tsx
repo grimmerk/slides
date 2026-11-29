@@ -1085,11 +1085,16 @@ Auto memory: its own notes.
 Skills: how-to guides for one kind of task.
 For example, on Monday I say: "Remember, start the database before the tests."
 Claude Code writes that into its auto memory. On Tuesday, a new session reads it first.`,
-    `~20s. (Short on time: say only the lines marked *.)
-* The last talk built its own memory system, with Markdown and Git.
-* Mine is about the files Claude Code already has, and changes on its own.
+    `~20s.
+FULL VERSION:
+The last talk built its own memory system, with Markdown and Git.
+Mine is about the files Claude Code already has, and changes on its own.
 Project files live in the project's repository, so Git keeps their history.
-* My own files live in a hidden folder. Nothing keeps their history. That is today's topic.`,
+My own files live in a hidden folder. Nothing keeps their history. That is today's topic.
+
+SHORT VERSION (if short on time, skip the "Project files" line):
+The last talk built its own memory system. Mine is about the files Claude Code already has.
+My own files live in a hidden folder. Nothing keeps their history. That is today's topic.`,
     `~35s.
 Claude Code changes these files every day, with no history to look back on.
 It is like a document we both edit, with no version history.
