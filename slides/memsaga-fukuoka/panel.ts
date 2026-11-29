@@ -165,8 +165,8 @@ export const PANELS: PanelQ[] = [
           {
             lead: ['Help it where it is weak.', '弱いところは手伝う'],
             body: [
-              'AI ability is jagged: very strong in some places, weak in others. It is also not fully predictable: even on work it does well, once in a while it does something odd. People do that too.',
-              'AI の能力はでこぼこで、とても強いところと弱いところがある。また、完全に予測できるものでもない。得意な作業でも、まれにおかしなことをする。人も同じ。',
+              'AI ability is jagged: very strong in some places, weak in others. It is also not fully predictable: even on work it does well, once in a while it does something odd. People do that too. So: trust, but verify.',
+              'AI の能力はでこぼこで、とても強いところと弱いところがある。また、完全に予測できるものでもない。得意な作業でも、まれにおかしなことをする。人も同じ。だから、信頼しつつ検証する。',
             ],
           },
         ],
@@ -300,13 +300,16 @@ export const PANELS: PanelQ[] = [
           {
             lead: ['Several sessions.', '複数のセッション'],
             body: [
-              'I keep task boards as local Markdown files that sessions read and update. Sometimes one session sends a message to another.',
-              '手元のテキストファイル（Markdown）でタスクボードを作り、各セッションが読んで更新する。あるセッションから別のセッションにメッセージを送ることもある。',
+              'My task boards are Markdown files in Claude Code’s memory folder, so any session can read and update them. Sometimes one session sends a message to another.',
+              'タスクボードは、Claude Code のメモリフォルダに置いたテキストファイル（Markdown）。どのセッションも読んで更新できる。あるセッションから別のセッションにメッセージを送ることもある。',
             ],
           },
           {
             lead: ['History.', '履歴'],
-            body: ['memsaga’s history shows what another session just changed.', '別のセッションがさっき何を変えたかは、memsaga の履歴でわかる。'],
+            body: [
+              'memsaga records every change to those files with the session that made it, so I can see what another session just changed.',
+              'memsaga がそれらのファイルの変更を、変更したセッション名つきで記録する。別のセッションがさっき何を変えたかがわかる。',
+            ],
           },
         ],
       },
@@ -395,8 +398,8 @@ export const PANELS: PanelQ[] = [
           {
             lead: ['Load only what is needed.', '必要なものだけ読み込む'],
             body: [
-              'Keep short summaries and a table of contents; load the details only when needed. This is called progressive disclosure.',
-              '短い要約や目次を用意し、詳細は必要なときだけ読む。「段階的な開示」（progressive disclosure）と呼ばれる考え方。',
+              'Keep what loads every time short, and point to the details: CLAUDE.md links to longer documents, MEMORY.md is only an index, and a skill keeps extra material in separate files. Now and then, have Claude write a short summary or a table of contents of long material. The details are read only when a task needs them. The idea is called progressive disclosure.',
+              '毎回読み込まれるものは短くして、詳細の場所を示す。CLAUDE.md は長い資料へのリンク、MEMORY.md は目次だけ、スキルは補足を別ファイルに。長い資料は、ときどき Claude に短い要約や目次を作ってもらう。詳細は、作業で必要になったときだけ読まれる。「段階的な開示」（progressive disclosure）と呼ばれる考え方。',
             ],
           },
         ],
@@ -441,8 +444,8 @@ export const PANELS: PanelQ[] = [
           {
             lead: ['Across many repositories: plugins.', '複数のリポジトリにまたがるなら：プラグイン'],
             body: [
-              'A Claude Code plugin bundles skills, and also commands and hooks. Publish it from a Git repository as a marketplace; teammates install it. A project can list the marketplace in its shared settings, so it is registered for each teammate (each still installs the plugin).',
-              'Claude Code のプラグインは、スキルやコマンド、フックをまとめたもの。Git リポジトリからマーケットプレイス（プラグインの配布元・一覧）として公開し、メンバーがインストールする。プロジェクトの共有設定にマーケットプレイスを書いておけば、メンバーの環境にも登録される（インストールは各自）。',
+              'A Claude Code plugin bundles skills, and also subagents, hooks and MCP servers (connections to other tools). Publish it from a Git repository as a marketplace; teammates install it. A project can list the marketplace in its shared settings, so it is registered for each teammate (each still installs the plugin).',
+              'Claude Code のプラグインは、スキルに加えて、サブエージェント、フック、MCP サーバー（ほかのツールとの接続）もまとめたもの。Git リポジトリからマーケットプレイス（プラグインの配布元・一覧）として公開し、メンバーがインストールする。プロジェクトの共有設定にマーケットプレイスを書いておけば、メンバーの環境にも登録される（インストールは各自）。',
             ],
           },
           {

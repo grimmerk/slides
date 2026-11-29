@@ -440,8 +440,11 @@ export function buildDeck(defaultLang: Lang) {
         <GridCell last strong accent>{t('None. Today’s topic.', 'なし。今日のテーマ')}</GridCell>
         <GridCell last>{t('Git, together with the code', 'Git（コードと一緒に）')}</GridCell>
       </div>
-      <p style={{ fontSize: 25, color: muted, margin: '26px 0 0', lineHeight: 1.45 }}>
-        {t('Like the talk before mine, you can also build your own notes system that Claude reads.', '前の発表のように、Claude が読むメモの仕組みを自分で作る方法もあります。')}{' '}
+      <p style={{ fontSize: 23, color: muted, margin: '18px 0 0', lineHeight: 1.4 }}>
+        {t(
+          'Like the talk before mine, you can also build your own notes system that Claude reads. I build on Claude Code’s own files instead: Claude Code already knows how to use them, and CLAUDE.md and skills get history too.',
+          '前の発表のように、メモの仕組みを自分で作る方法もある。私は Claude Code 自身のファイルを選んだ。Claude Code が使い方を知っていて、CLAUDE.md やスキルにも履歴が残るから。',
+        )}{' '}
         <PageLink to={Surfaces}>{t('Which Claude reads which place (appendix)', 'どの Claude がどこを読むか（付録）')}</PageLink>
       </p>
     </Content>
@@ -1077,11 +1080,11 @@ How does Claude Code remember?
 Claude Code is Claude working on your computer.
 A session is one conversation with it.
 A new session does not remember earlier conversations. So Claude Code keeps notes in files.
-On Monday I say: "Remember, start the database before the tests."
-Claude Code writes that into its auto memory. On Tuesday, a new session reads it first.
 Three kinds of files. CLAUDE.md: instructions it reads every time.
 Auto memory: its own notes.
-Skills: how-to guides for one kind of task.`,
+Skills: how-to guides for one kind of task.
+For example, on Monday I say: "Remember, start the database before the tests."
+Claude Code writes that into its auto memory. On Tuesday, a new session reads it first.`,
     `~20s. (Short on time: say only the lines marked *.)
 * The last talk built its own memory system, with Markdown and Git.
 * Mine is about the files Claude Code already has, and changes on its own.
