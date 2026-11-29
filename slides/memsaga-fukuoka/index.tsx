@@ -11,7 +11,9 @@ export const design = deck.design;
 export const notes = deck.notes;
 
 export const meta: SlideMeta = {
-  title: 'Letting Claude clean up its memory without fear (Fukuoka, in Japanese and English)',
+  // The slide list shows this on one line under the cover and cuts it at
+  // the card's width, which follows the window: keep it short.
+  title: 'EN/日本語 · Fukuoka, JP · memsaga',
   createdAt: '2026-11-28T08:00:00.000Z',
 };
 
