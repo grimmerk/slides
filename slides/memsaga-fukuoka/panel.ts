@@ -172,11 +172,11 @@ export const PANELS: PanelQ[] = [
         ],
       },
     ],
-    foot: ['The plan’s usage limits (per 5 hours, per week) are a different question, not covered here.', '5時間ごと・週ごとの使用量の上限は別の問題なので、ここでは扱わない。'],
+    foot: ['The plan’s usage limits (per 5 hours, per week) are a different question, not covered here.', 'プランの使用量の上限（5時間ごと・週ごと）は別の問題なので、ここでは扱わない。'],
   },
   {
     question: [
-      'How much do you fix in the harness (the system around Claude), and how much do you leave to Claude’s judgment? How far do you run autonomous loops?',
+      'How much do you lock down in the harness (the system around Claude), and how much do you leave to Claude’s judgment? How far do you run autonomous loops?',
       'どこまでをハーネス（Claude を動かす周りの仕組み）で固め、どこからを Claude の判断に任せていますか。自律的に回し続ける運用はどこまでやっていますか。',
     ],
     topic: ['Harness or judgment; autonomous loops', 'ハーネスと Claude の判断、自律ループ'],
@@ -229,7 +229,7 @@ export const PANELS: PanelQ[] = [
   },
   {
     question: [
-      'Where do you put human approval? For high-impact work, how detailed a plan do you ask for, and what tells you it is safe to go ahead?',
+      'Where do you put human approval? For work where a failure would do a lot of damage, how detailed a plan do you ask for, and what tells you it is safe to go ahead?',
       '人の承認はどこに置いていますか。失敗したときの影響が大きい作業では、計画をどこまで細かく立てさせ、何を基準に実行してよいと判断していますか。',
     ],
     topic: ['Where people approve', '人の承認をどこに置くか'],
@@ -330,7 +330,7 @@ export const PANELS: PanelQ[] = [
             lead: ['Limit the blast radius.', '被害の範囲を小さく'],
             body: [
               'Give the agent only the access it needs: the folders, accounts and keys for this task (least privilege). For risky work, use a sandbox, a container or a separate machine.',
-              'エージェントには、その作業に必要なフォルダ・アカウント・キーだけを渡す（最小権限の原則）。リスクの高い作業は、外に影響しない隔離環境（サンドボックスやコンテナ）か、別のマシンで。',
+              'エージェントには、その作業に必要なフォルダ・アカウント・API キーだけを渡す（最小権限の原則）。リスクの高い作業は、外に影響しない隔離環境（サンドボックスやコンテナ）か、別のマシンで。',
             ],
           },
           {
@@ -345,7 +345,7 @@ export const PANELS: PanelQ[] = [
             lead: ['Honest limits.', '限界も正直に'],
             body: [
               'I mostly run locally. A few hooks block known dangerous commands, but they cannot catch everything: a command copied from a web page could still do harm. A permission classifier also checks risky steps, but it is not a guarantee.',
-              'ほとんど自分のパソコン上で直接動かしている。既知の危険なコマンドはいくつかフックで止めているが、すべては防げない。Web ページからコピーしたコマンドが害を与えることもありうる。auto モードの分類器（操作の危険度を別のモデルが判定する仕組み）も確認するが、万全ではない。',
+              'ほとんど自分のパソコン上で直接動かしている。いくつかのフックで既知の危険なコマンドを止めているが、すべては防げない。Web ページからコピーしたコマンドが害を与えることもありうる。auto モードの分類器（操作の危険度を別のモデルが判定する仕組み）も危険な操作を確認するが、万全ではない。',
             ],
           },
         ],
@@ -383,7 +383,7 @@ export const PANELS: PanelQ[] = [
     topic: ['Tokens and cost', 'トークンとコスト'],
     short: [
       'Yes: different models and effort levels for different tasks. Two more habits:',
-      'はい。作業によって、モデルや思考の深さ（effort）を使い分ける。ほかに心がけていることが2つ：',
+      'はい。作業によって、モデルや思考の深さ（effort レベル）を使い分ける。ほかに心がけていることが2つ：',
     ],
     groups: [
       {
@@ -412,7 +412,7 @@ export const PANELS: PanelQ[] = [
   },
   {
     question: [
-      'How do you distribute Skills and settings across a team or several machines, and keep them up to date?',
+      'How do you distribute Skills and settings across a team or several machines, and keep them in sync and up to date?',
       'チームや複数のマシンで、Skills や設定をどう配り、最新にそろえていますか。',
     ],
     topic: ['Sharing skills and settings', 'スキルと設定の配布'],
