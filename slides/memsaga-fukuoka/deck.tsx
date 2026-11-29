@@ -44,6 +44,11 @@ const URL_SKILL_GUIDE_JA = 'https://platform.claude.com/docs/ja/agents-and-tools
 // Claude Code checkpoints: "Not a replacement for version control" (バージョン管理の代替ではありません).
 const URL_CHECKPOINT_EN = 'https://code.claude.com/docs/en/checkpointing';
 const URL_CHECKPOINT_JA = 'https://code.claude.com/docs/ja/checkpointing';
+// Cloud scheduled tasks (formerly routines) and skills synced from the Claude app.
+const URL_SCHEDULED_EN = 'https://code.claude.com/docs/en/routines';
+const URL_SCHEDULED_JA = 'https://code.claude.com/docs/ja/routines';
+const URL_SKILLS_EN = 'https://code.claude.com/docs/en/skills';
+const URL_SKILLS_JA = 'https://code.claude.com/docs/ja/skills';
 
 const fill: CSSProperties = {
   width: '100%',
@@ -76,13 +81,19 @@ export function buildDeck(defaultLang: Lang) {
   const slidesUrl = 'https://slides.grimmer.io/s/memsaga-fukuoka';
 
   // Both stacks list Hiragino Sans before any Chinese font, so kanji get Japanese shapes either way.
-  const font =
-    defaultLang === 'ja'
-      ? '"Hiragino Sans", "Hiragino Kaku Gothic ProN", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif'
-      : '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", system-ui, sans-serif';
+  const FONT_JA = '"Hiragino Sans", "Hiragino Kaku Gothic ProN", -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif';
+  const FONT_EN = '-apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", system-ui, sans-serif';
+  const font = defaultLang === 'ja' ? FONT_JA : FONT_EN;
 
-  // Japanese: break lines at phrase boundaries (Chromium 119+; other browsers ignore it).
-  const jaBreak = () => (lang === 'ja' ? { wordBreak: 'auto-phrase' } : {}) as CSSProperties;
+  // Per page root, for the current language: Japanese breaks lines at phrase boundaries (Chromium
+  // 119+), and each language gets its own font stack. The design fonts are fixed per deck, so the
+  // English view would otherwise be set in Hiragino's wider Latin letters and overflow.
+  const jaBreak = () =>
+    ({
+      ...(lang === 'ja' ? { wordBreak: 'auto-phrase' } : {}),
+      '--osd-font-body': lang === 'ja' ? FONT_JA : FONT_EN,
+      '--osd-font-display': lang === 'ja' ? FONT_JA : FONT_EN,
+    }) as CSSProperties;
 
   const design: DesignSystem = {
     palette: { bg: '#fbfaf7', text: '#1a1814', accent: '#b0641c' },
@@ -253,7 +264,8 @@ export function buildDeck(defaultLang: Lang) {
         )}
       </h1>
       <p style={{ fontSize: 44, color: muted, margin: 0, lineHeight: 1.4 }}>{t('Git history for Claude Code’s CLAUDE.md, memory and skills', 'Claude Code の CLAUDE.md・メモリ・スキルに Git の履歴を')}</p>
-      <p style={{ fontSize: 30, color: muted, margin: '72px 0 0', fontFamily: mono }}>
+      <p style={{ fontSize: 28, color: soft, margin: '14px 0 0' }}>{t('Claude に記憶の整理を、安心して任せる', 'Letting Claude clean up its memory, without fear')}</p>
+      <p style={{ fontSize: 30, color: muted, margin: '56px 0 0', fontFamily: mono }}>
         Grimmer · Tech Lead, <A href="https://fireflies.ai">Fireflies.ai</A> · {t('from Taiwan', '台湾から')} · <A href={URL_ME}>github.com/grimmerk</A>
       </p>
       {/* Bottom right, flush with the right margin: the QR and its URL share one right edge. */}
@@ -300,21 +312,36 @@ export function buildDeck(defaultLang: Lang) {
   );
 
   const Remembers: Page = () => (
-    <Content eyebrow={t('How Claude Code remembers', 'Claude Code はどう覚えているか')} heading={t<ReactNode>('Each session starts with no memory, so Claude Code keeps notes in files', <>セッションは毎回ゼロから。<br />だから Claude Code はファイルにメモを残す</>)} headingSize={54}>
-      <div style={{ marginTop: 18 }}>
+    <Content
+      eyebrow={t('How Claude Code remembers', 'Claude Code はどう覚えているか')}
+      heading={t<ReactNode>('A new session doesn’t recall earlier ones, so Claude Code keeps notes in files', <>新しいセッションは、前の会話を覚えていない。<br />だから Claude Code はファイルにメモを残す</>)}
+      headingSize={52}
+    >
+      <div style={{ marginTop: 16 }}>
         <Gloss term="Claude Code">{t('Claude working on your computer: in a terminal, or the Code tab of the desktop app', 'パソコン上で作業する Claude')}</Gloss>
         <Gloss term={t('session', 'セッション')}>{t('one conversation with Claude Code', 'Claude Code との1回の会話')}</Gloss>
       </div>
-      <div style={{ fontSize: 24, color: teal, fontWeight: 700, margin: '26px 0 10px', letterSpacing: '0.06em' }}>{t('EXAMPLE: AUTO MEMORY', '例：自動メモリ（auto memory）')}</div>
+      <div style={{ display: 'flex', gap: 24, marginTop: 22 }}>
+        <Card title="CLAUDE.md" sub={t('Instructions it reads every time', '毎回読む指示書')}>
+          {t('Loaded at the start of every session.', 'セッションの最初に毎回読み込まれる。')}
+        </Card>
+        <Card title={t('Auto memory', '自動メモリ')} sub={t('Notes', 'メモ')}>
+          {t('Claude Code writes them on its own (on by default). The index, MEMORY.md, is loaded at the start; the notes, when needed.', 'Claude Code が自分で書く（デフォルトで有効）。最初に読むのは目次の MEMORY.md、メモ本体は必要なときに。')}
+        </Card>
+        <Card title={t('Skills', 'スキル')} sub={t('How-to guides', '手順書')}>
+          {t('Only their names and short descriptions are loaded at the start; the full steps, when a task needs them.', '最初に読むのは名前と短い説明だけ。手順の本体は、作業で必要になったときに。')}
+        </Card>
+      </div>
+      <div style={{ fontSize: 23, color: teal, fontWeight: 700, margin: '16px 0 6px', letterSpacing: '0.06em' }}>{t('EXAMPLE: AUTO MEMORY', '例：自動メモリ（auto memory）')}</div>
       <div style={{ display: 'flex', gap: 22, alignItems: 'flex-end' }}>
         <Step n="1" label={t('Monday: I say', '月曜：こう頼む')}>
           <Bubble who="">{t<ReactNode>('“Remember: start the database before the tests.”', <>「覚えておいて。<br />テスト前にデータベースを起動」</>)}</Bubble>
         </Step>
         <div style={{ fontSize: 40, color: muted, paddingBottom: 18 }}>→</div>
         <Step n="2" label={t('Claude Code writes a note', 'Claude Code がメモを書く')}>
-          <div style={{ background: '#fff', border: `2px solid ${teal}`, borderRadius: 14, padding: '14px 20px' }}>
+          <div style={{ background: '#fff', border: `2px solid ${teal}`, borderRadius: 14, padding: '12px 20px' }}>
             <div style={{ fontFamily: mono, fontSize: 22, color: teal, fontWeight: 700 }}>memory/testing.md</div>
-            <div style={{ fontSize: 25, marginTop: 6, lineHeight: 1.35 }}>{t('Start the database before the tests.', 'テストの前にデータベースを起動する。')}</div>
+            <div style={{ fontSize: 24, marginTop: 4, lineHeight: 1.35 }}>{t('Start the database before the tests.', 'テストの前にデータベースを起動する。')}</div>
           </div>
         </Step>
         <div style={{ fontSize: 40, color: muted, paddingBottom: 18 }}>→</div>
@@ -324,22 +351,12 @@ export function buildDeck(defaultLang: Lang) {
           </Bubble>
         </Step>
       </div>
-      <div style={{ display: 'flex', gap: 28, marginTop: 26 }}>
-        <Card title="CLAUDE.md" sub={t('Instructions it reads every time', '毎回読む指示書')}>
-          {t('Read at the start of every session.', 'セッションの最初に毎回読まれる。')}
-        </Card>
-        <Card title={t('Auto memory', '自動メモリ')} sub={t('Notes', 'メモ')}>
-          {t('Claude Code writes them on its own as it works (on by default), or when you say “remember”.', 'Claude Code が作業中に自分で書く（デフォルトで有効）。頼んだときも。')}
-        </Card>
-        <Card title={t('Skills', 'スキル')} sub={t('How-to guides', '手順書')}>
-          {t('Steps for one kind of task, loaded when the task needs them.', '特定の作業の手順。必要なときだけ読み込まれる。')}
-        </Card>
-      </div>
-      {lang === 'en' && (
-        <p style={{ fontSize: 25, color: muted, margin: '18px 0 0' }}>
-        {t('CLAUDE.md and skills: you write them, ask Claude Code to update them, or tell it when it may update them on its own.', 'CLAUDE.md とスキルは、自分で書いても、Claude Code に頼んでもよい。')}
+      <p style={{ fontSize: 21, color: soft, margin: '12px 0 0', lineHeight: 1.4 }}>
+        {t(
+          'A session can hold only so much at once (its context window), so details load only when needed: progressive disclosure.',
+          '1つのセッションが一度に扱える量（コンテキストウィンドウ）には限りがあるので、詳細は必要なときだけ読み込む（段階的な開示）。',
+        )}
       </p>
-      )}
     </Content>
   );
 
@@ -355,7 +372,7 @@ export function buildDeck(defaultLang: Lang) {
   // Functions, not constants: t() must run at render time so the language switch reaches them.
   // The same three kinds as page 2 (instructions, notes, how-to guides), in the three places they
   // can be kept. The appendix page Surfaces uses the same three column names.
-  const PLACE_APP = () => ({ title: t('Claude app', 'Claude アプリ'), sub: t('web, desktop, phone · kept with your account', 'Web・デスクトップ・スマホ／アカウントに保存') });
+  const PLACE_APP = () => ({ title: t<ReactNode>(<>Claude app<br />your account</>, <>Claude アプリ<br />アカウント</>), sub: t('web, desktop, phone · kept by Anthropic', 'Web・デスクトップ・スマホ／Anthropic 側に保存') });
   const PLACE_MINE = () => ({ title: t<ReactNode>(<>Claude Code<br />your files</>, <>Claude Code<br />自分用のファイル</>), sub: t('~/.claude on your computer · just you', 'パソコンの ~/.claude／自分だけ') });
   const PLACE_PROJECT = () => ({ title: t<ReactNode>(<>Claude Code<br />project files</>, <>Claude Code<br />プロジェクトのファイル</>), sub: t('in the project’s Git repository · shared with the team', 'Git で管理するプロジェクト／チームで共有') });
 
@@ -415,7 +432,7 @@ export function buildDeck(defaultLang: Lang) {
 
         <RowLabel>{t('How-to guides', '手順書')}</RowLabel>
         <GridCell>{t('Skills you upload', 'アップロードしたスキル')}</GridCell>
-        <GridCell strong>{t('Skills', 'スキル')}</GridCell>
+        <GridCell strong>{t('Skills (plus a copy of your app skills)', 'スキル（アプリのスキルのコピーも）')}</GridCell>
         <GridCell>{t('Skills', 'スキル')}</GridCell>
 
         <RowLabel>{t('History', '履歴')}</RowLabel>
@@ -449,8 +466,8 @@ export function buildDeck(defaultLang: Lang) {
       </p>
       <div style={{ display: 'flex', gap: 26, marginTop: 40 }}>
         <Pain n="1" head={t('You forget what was tried', '何を試したか忘れる')} body={t('An idea was tried last week and dropped. Neither you nor Claude Code remembers, so it is tried again.', '先週試してやめた案を、自分も Claude も覚えていない。だからまた試してしまう。')} />
-        <Pain n="2" head={t('Last week’s bad edit cannot be undone', '先週のまずい変更は戻せない')} body={t('Rewind only undoes the current session’s edits.', '巻き戻し（rewind）で戻せるのは、今のセッションの変更だけ。')} />
-        <Pain n="3" head={t('You cannot tell why', '理由がわからない')} body={t('A rule you don’t remember appears. When, in which session, and why?', '知らないルールが増えている。いつ・どのセッションで・なぜ？')} />
+        <Pain n="2" head={t('You cannot tell why', '理由がわからない')} body={t('A rule you don’t remember appears. When, in which session, and why?', '知らないルールが増えている。いつ・どのセッションで・なぜ？')} />
+        <Pain n="3" head={t('Last week’s bad edit cannot be undone', '先週のまずい変更は戻せない')} body={t('Rewind only undoes the current session’s edits.', '巻き戻し（rewind）で戻せるのは、今のセッションの変更だけ。')} />
       </div>
       <p style={{ fontSize: 38, fontWeight: 700, margin: '50px 0 0', color: 'var(--osd-accent)' }}>
         {t('So I rarely let Claude Code touch a skill, and never asked it to clean up its memory.', 'だから、スキルはほとんど触らせず、メモリの整理は一度も頼みませんでした。')}
@@ -532,7 +549,7 @@ export function buildDeck(defaultLang: Lang) {
   const Arrow = () => <div style={{ fontSize: 44, color: muted, alignSelf: 'center' }}>→</div>;
 
   const Story: Page = () => (
-    <Content eyebrow={t('A real case, simplified · answers ③', '実例（表示は簡略化）· ③ への答え')} heading={t('“Did you add this rule yourself?”', '「このルール、自分で追加した？」')} headingSize={66}>
+    <Content eyebrow={t('A real case, simplified · answers ②', '実例（表示は簡略化）· ② への答え')} heading={t('“Did you add this rule yourself?”', '「このルール、自分で追加した？」')} headingSize={66}>
       <div style={{ display: 'flex', gap: 20, marginTop: 40 }}>
         <FlowBox label={t('A rule in my CLAUDE.md', '私の CLAUDE.md にあるルール')} body={t('“Always run the tests first.”', '「必ず先にテストを実行する」')} />
         <Arrow />
@@ -565,7 +582,7 @@ export function buildDeck(defaultLang: Lang) {
   );
 
   const Changed: Page = () => (
-    <Content eyebrow={t('What changed for me · answers ②', '私にとって変わったこと · ② への答え')} heading={t<ReactNode>('Undo took away the fear. Now I hand over the cleanup.', <>元に戻せるから、怖くない。<br />整理を任せられるようになった</>)} headingSize={62}>
+    <Content eyebrow={t('What changed for me · answers ③', '私にとって変わったこと · ③ への答え')} heading={t<ReactNode>('Undo took away the fear. Now I hand over the cleanup.', <>元に戻せるから、怖くない。<br />整理を任せられるようになった</>)} headingSize={62}>
       <div style={{ display: 'flex', gap: 60, marginTop: 56 }}>
         <Big n={t('~90', '約90')} head={t('files deleted so far', 'これまでに削除したファイル')} body={t('As Claude Code reorganized its memory. Every one can come back.', 'Claude Code がメモリを整理する中で。どれも元に戻せる。')} />
         <Big n="70" head={t('recorded changes to one skill (two months)', '1つのスキルの変更記録（2か月間）')} body={t('Small steps, each with its session. That is how a skill gets better.', '小さな変更を、それぞれセッション名つきで。スキルはこうして良くなる。')} />
@@ -658,7 +675,7 @@ export function buildDeck(defaultLang: Lang) {
         <Cell><Mark kind="no">{t('not read', '読まない')}</Mark></Cell>
         <Cell><Mark kind="no">{t('not read', '読まない')}</Mark></Cell>
 
-        <Cell>{t('Scheduled tasks in the cloud', 'クラウドのスケジュールタスク')}</Cell>
+        <Cell><A href={t(URL_SCHEDULED_EN, URL_SCHEDULED_JA)}>{t('Scheduled tasks in the cloud', 'クラウドのスケジュールタスク')}</A></Cell>
         <Cell><Mark kind="yes">{t('skills', 'スキル')}</Mark></Cell>
         <Cell><Mark kind="no">{t('not read, so no auto memory', '読まない（自動メモリもなし）')}</Mark></Cell>
         <Cell><Mark kind="yes">{t('a fresh copy of the project each run, with its skills', '実行のたびにプロジェクトを新しく取得（そのスキルも）')}</Mark></Cell>
@@ -669,7 +686,7 @@ export function buildDeck(defaultLang: Lang) {
         <Cell strong><Mark kind="yes">{t('CLAUDE.md (or AGENTS.md) and skills', 'CLAUDE.md（または AGENTS.md）とスキル')}</Mark></Cell>
       </div>
       <p style={{ fontSize: 23, color: muted, margin: '18px 0 0', lineHeight: 1.45 }}>
-        {t<ReactNode>(<>● reads it<br />○ reads a copy: at the start of each session, Claude Code downloads the skills you added in the Claude app into ~/.claude/skills/synced/, and never uploads<br />— does not</>, <>● 読む<br />○ コピーを読む（セッション開始時に、Claude アプリのスキルを ~/.claude/skills/synced/ にダウンロード。アップロードはしない）<br />— 読まない</>)}
+        {t<ReactNode>(<>● reads it · — does not · ○ reads a copy: at the start of each session, Claude Code downloads the skills you added in the Claude app into ~/.claude/skills/synced/, and never uploads (<A href={URL_SKILLS_EN}>docs</A>)</>, <>● 読む · — 読まない · ○ コピーを読む：セッション開始時に、Claude アプリのスキルを ~/.claude/skills/synced/ にダウンロード（アップロードはしない。<A href={URL_SKILLS_JA}>ドキュメント</A>）</>)}
         <br />
         {t('Cowork, part of the Claude app since 10 Nov 2026, uses the app’s skills and does not read ~/.claude. From Anthropic’s docs, 28 Nov 2026; that the desktop Code tab also reads CLAUDE.md and auto memory when a folder is chosen is my own test.', 'Cowork（2026年11月10日から Claude アプリに統合）はアプリのスキルを使い、~/.claude は読みません。Anthropic の公式ドキュメント（2026年11月28日時点）より。デスクトップの Code タブがフォルダを選んだときに CLAUDE.md と自動メモリも読むことは、私自身の検証です。')}
       </p>
@@ -704,7 +721,7 @@ export function buildDeck(defaultLang: Lang) {
   // ~/.claude as it is on disk, next to what memsaga keeps of it (from the Taipei deck). Folder names
   // are Claude Code's own; the project is a placeholder.
   const WhatGoesIn: Page = () => (
-    <Content eyebrow={t('Appendix · What goes in', '付録 · 何が記録されるか')} heading={t('A hidden, noisy folder becomes a folder you can browse', '雑多な隠しフォルダを、見やすいフォルダに')} headingSize={54}>
+    <Content eyebrow={t('Appendix · What goes in', '付録 · 何が記録されるか')} heading={t('With memsaga, a hidden, noisy folder becomes a folder you can browse', 'memsaga で、雑多な隠しフォルダを見やすいフォルダに')} headingSize={52}>
       <div style={{ display: 'flex', gap: 40, marginTop: 36 }}>
         <TreeBox title="~/.claude" sub={t('hidden; about 60 items, mostly caches and logs', '隠しフォルダ。約60項目、ほとんどがキャッシュやログ')}>
           <T line="CLAUDE.md" keep note={t('kept', '記録')} />
@@ -718,7 +735,7 @@ export function buildDeck(defaultLang: Lang) {
           <T line="shell-snapshots/  session-env/" dim />
           <T line="file-history/  history.jsonl  …" dim note={t('not kept', '記録しない')} />
         </TreeBox>
-        <TreeBox title="memories/" sub={t('your history folder, private on GitHub', '履歴用のフォルダ（GitHub に非公開で保存）')} strong>
+        <TreeBox title="memories/" sub={t('memsaga’s history folder, private on GitHub', 'memsaga の履歴フォルダ（GitHub に非公開で保存）')} strong>
           <T line="index.md" keep note={t('~/code/webapp → HOME-code-webapp', '~/code/webapp → HOME-code-webapp')} />
           <T line="claude/" />
           <T line="  CLAUDE.md" keep />
@@ -737,8 +754,17 @@ export function buildDeck(defaultLang: Lang) {
   // The two kinds of Claude Code files from page 3, as folders. Project files travel with the code in
   // Git; the personal ones, including each project's auto memory, stay in ~/.claude.
   const ProjectFiles: Page = () => (
-    <Content eyebrow={t('Appendix · Two kinds of Claude Code files', '付録 · Claude Code の2種類のファイル')} heading={t<ReactNode>('Project files travel with the code; yours stay on your computer', <>プロジェクトのファイルはコードと一緒に、<br />自分のファイルはパソコンの中に</>)} headingSize={52}>
+    <Content eyebrow={t('Appendix · Two kinds of Claude Code files', '付録 · Claude Code の2種類のファイル')} heading={t<ReactNode>('Yours stay on your computer; project files travel with the code', <>自分のファイルはパソコンの中に、<br />プロジェクトのファイルはコードと一緒に</>)} headingSize={52}>
       <div style={{ display: 'flex', gap: 40, marginTop: 36 }}>
+        <TreeBox title="~/.claude/" sub={t('your files, on your computer only', '自分のファイル（このパソコンだけ）')} strong>
+          <T line="CLAUDE.md" keep note={t('your instructions, every project', '自分の指示（全プロジェクト共通）')} />
+          <T line="skills/" keep note={t('your skills, every project', '自分のスキル（全プロジェクト共通）')} />
+          <T line="projects/" />
+          <T line="  -Users-you-code-webapp/" />
+          <T line="    memory/" keep note={t('auto memory for this project', 'このプロジェクトの自動メモリ')} />
+          <T line="      MEMORY.md" keep />
+          <T line="    3f46…e21.jsonl" note={t('a saved conversation (one session)', '保存された会話（1セッション）')} />
+        </TreeBox>
         <TreeBox title="~/code/webapp/" sub={t('the project’s Git repository (repo), shared with the team, for example on GitHub', 'プロジェクトの Git リポジトリ（repo）。GitHub などでチームと共有')}>
           <T line="CLAUDE.md" keep note={t('instructions for everyone on the project', 'プロジェクトの全員への指示')} />
           <T line="AGENTS.md" note={t('read instead, if there is no CLAUDE.md', 'CLAUDE.md がなければ代わりに読む')} />
@@ -748,14 +774,6 @@ export function buildDeck(defaultLang: Lang) {
           <T line="  settings.json" note={t('shared settings', '共有の設定')} />
           <T line="src/  tests/  …" dim note={t('the code', 'コード')} />
         </TreeBox>
-        <TreeBox title="~/.claude/" sub={t('your files, on your computer only', '自分のファイル（このパソコンだけ）')} strong>
-          <T line="CLAUDE.md" keep note={t('your instructions, every project', '自分の指示（全プロジェクト共通）')} />
-          <T line="skills/" keep note={t('your skills, every project', '自分のスキル（全プロジェクト共通）')} />
-          <T line="projects/" />
-          <T line="  -Users-you-code-webapp/" />
-          <T line="    memory/" keep note={t('auto memory for this project', 'このプロジェクトの自動メモリ')} />
-          <T line="      MEMORY.md" keep />
-        </TreeBox>
       </div>
       <p style={{ fontSize: 27, color: muted, margin: '30px 0 0', lineHeight: 1.45 }}>
         {t('Project files get Git history when you commit them with the code. Your files in ~/.claude, including each project’s auto memory, get none: that is the gap memsaga fills.', 'プロジェクトのファイルは、コードと一緒にコミットすれば Git の履歴が残ります。~/.claude の自分のファイル（各プロジェクトの自動メモリも含む）には残りません。そこを埋めるのが memsaga です。')}
@@ -764,9 +782,9 @@ export function buildDeck(defaultLang: Lang) {
   );
 
   const Item = ({ mark, children, color }: { mark: string; children: ReactNode; color: string }) => (
-    <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', marginBottom: 14 }}>
+    <div style={{ display: 'flex', gap: 16, alignItems: 'flex-start', marginBottom: 10 }}>
       <Num n={mark} color={color} />
-      <div style={{ fontSize: 27, lineHeight: 1.42, paddingTop: 6 }}>{children}</div>
+      <div style={{ fontSize: 25, lineHeight: 1.38, paddingTop: 8 }}>{children}</div>
     </div>
   );
 
@@ -808,7 +826,7 @@ export function buildDeck(defaultLang: Lang) {
 
   const NeedIt: Page = () => (
     <Content eyebrow={t('Appendix · Do you need memsaga?', '付録 · memsaga は必要？')} heading={t('Maybe not', '必要ないかも')}>
-      <div style={{ display: 'flex', gap: 40, marginTop: 34, alignItems: 'stretch' }}>
+      <div style={{ display: 'flex', gap: 40, marginTop: 24, alignItems: 'stretch' }}>
         <Card title={t('You may not need it, if…', '必要ないかもしれない場合')}>
           <Item mark="1" color={muted}>
             {t(
@@ -1058,7 +1076,7 @@ Then in English: Today I will share how I learned to let Claude Code clean up it
 How does Claude Code remember?
 Claude Code is Claude working on your computer.
 A session is one conversation with it.
-Each session starts with no memory. So Claude Code keeps notes in files.
+A new session does not remember earlier conversations. So Claude Code keeps notes in files.
 On Monday I say: "Remember, start the database before the tests."
 Claude Code writes that into its auto memory. On Tuesday, a new session reads it first.
 Three kinds of files. CLAUDE.md: instructions it reads every time.
@@ -1073,8 +1091,8 @@ Project files live in the project's repository, so Git keeps their history.
 Claude Code changes these files every day, with no history to look back on.
 It is like a document we both edit, with no version history.
 You forget what was tried, and try it again.
-Rewind only undoes the current session.
-And a rule you don't remember appears: when, and why?
+A rule you don't remember appears: when, and why?
+And rewind only undoes the current session.
 So I rarely let Claude Code touch a skill, and never asked it to clean up its memory.`,
     `~30s.
 So I wrote a small tool, memsaga.
