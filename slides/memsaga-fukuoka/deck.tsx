@@ -69,6 +69,17 @@ export function buildDeck(defaultLang: Lang) {
     if (next === lang) return;
     lang = next;
     for (const l of listeners) l();
+    // Keep the address shareable: ?lang=<x> unless it is the default. replaceState changes the
+    // address bar only (no reload, no new history entry). The popstate event tells React Router
+    // (which open-slide uses) about the new address; open-slide's page turns copy the current
+    // query and only set ?p=, so ?lang survives them once the router has seen it.
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      if (next === defaultLang) url.searchParams.delete('lang');
+      else url.searchParams.set('lang', next);
+      window.history.replaceState(window.history.state, '', url);
+      window.dispatchEvent(new PopStateEvent('popstate', { state: window.history.state }));
+    }
   };
   const subscribe = (l: () => void) => {
     listeners.add(l);
