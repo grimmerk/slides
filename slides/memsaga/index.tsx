@@ -902,7 +902,10 @@ the session began; each prompt covers changes made while it runs. (memsaga docs/
 ];
 
 export const meta: SlideMeta = {
-  title: 'Git history for CLAUDE.md, memory and skills',
+  // The slide list shows this on one line under the cover and cuts it at
+  // the card's width, which follows the window: keep it short, in the
+  // form the Fukuoka deck uses (language · place · project).
+  title: 'EN · Taipei, TW · memsaga',
   createdAt: '2026-11-24T15:20:24.732Z',
 };
 
