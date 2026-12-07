@@ -8,6 +8,8 @@ import viewerAfter from './assets/viewer-after-2017.png';
 import newArch2017 from './assets/new-arch-2017-06.png';
 import sharedSession2017 from './assets/shared-session-2017.png';
 import pythonClient2017 from './assets/python-client-2017.png';
+import vlaArray from './assets/vla-array-2017.jpg';
+import vlaDish from './assets/vla-dish-2017.jpg';
 
 export const design: DesignSystem = {
   palette: { bg: '#0b1424', text: '#e9eef6', accent: '#f0a35e' },
@@ -62,39 +64,6 @@ const Contours = ({ x, y, scale = 1, opacity = 0.16 }: { x: number; y: number; s
   </svg>
 );
 
-// One radio dish in silhouette: bowl, feed legs, pedestal. (x, y) is where it stands.
-const Dish = ({ x, y, s = 1, tilt = -28 }: { x: number; y: number; s?: number; tilt?: number }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path d="M -14 0 L -6 -78 L 6 -78 L 14 0 Z" />
-    <rect x={-26} y={-6} width={52} height={6} />
-    <g transform={`translate(0 -86) rotate(${tilt})`}>
-      <path d="M -72 -6 Q 0 46 72 -6 L 66 -2 Q 0 36 -66 -2 Z" />
-      <path d="M -66 -4 Q 0 34 66 -4 Q 0 22 -66 -4 Z" opacity={0.55} />
-      <line x1={-62} y1={-4} x2={0} y2={-58} stroke="currentColor" strokeWidth={3} />
-      <line x1={62} y1={-4} x2={0} y2={-58} stroke="currentColor" strokeWidth={3} />
-      <circle cx={0} cy={-60} r={6} />
-    </g>
-  </g>
-);
-
-// The VLA's dishes stand in a long row on the New Mexico plain; a few of them on the horizon.
-// The horizon glow is a CSS gradient, not an SVG <linearGradient>: an SVG id would repeat in
-// every thumbnail of this page.
-const DishArray = () => (
-  <>
-    <div style={{ position: 'absolute', left: 0, right: 0, top: 860, height: 220, background: 'linear-gradient(rgba(19, 32, 58, 0), #13203a)', pointerEvents: 'none' }} />
-    <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', color: '#2d4473' }}>
-      <g fill="currentColor">
-        <Dish x={1180} y={1000} s={0.72} />
-        <Dish x={1340} y={990} s={0.86} />
-        <Dish x={1520} y={1010} s={1.05} />
-        <Dish x={1730} y={1030} s={1.3} />
-      </g>
-      <rect x={0} y={1000} width={1920} height={80} fill="#0d182c" />
-    </svg>
-  </>
-);
-
 const Sky = ({ children }: { children: ReactNode }) => (
   <div
     style={{
@@ -128,8 +97,8 @@ const Frame = ({ eyebrow, title, children }: { eyebrow: string; title: string; c
   </Sky>
 );
 
-const Point = ({ label, children, size = 34 }: { label?: string; children: ReactNode; size?: number }) => (
-  <div style={{ display: 'flex', gap: 22, fontSize: size, lineHeight: 1.45, marginBottom: 22 }}>
+const Point = ({ label, children, size = 34, gap = 22 }: { label?: string; children: ReactNode; size?: number; gap?: number }) => (
+  <div style={{ display: 'flex', gap: 22, fontSize: size, lineHeight: 1.45, marginBottom: gap }}>
     <span style={{ color: 'var(--osd-accent)', flexShrink: 0 }}>●</span>
     <span>
       {label ? <strong style={{ fontWeight: 700 }}>{label}: </strong> : null}
@@ -198,22 +167,25 @@ const Canvas = ({ w, h, arrows, children }: { w: number; h: number; arrows: Reac
 
 const Cover: Page = () => (
   <Sky>
-    <Contours x={1560} y={300} scale={1.05} opacity={0.2} />
-    <DishArray />
+    {/* The VLA, photographed on the review trip; darkened on the left so the text stays readable. */}
+    <img src={vlaArray} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 60%' }} />
+    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(90deg, rgba(11,20,36,0.97) 0%, rgba(11,20,36,0.9) 45%, rgba(11,20,36,0.35) 78%, rgba(11,20,36,0.15) 100%)' }} />
+    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(11,20,36,0.45) 0%, rgba(11,20,36,0) 30%, rgba(11,20,36,0) 70%, rgba(11,20,36,0.7) 100%)' }} />
     <div style={{ position: 'absolute', inset: '0 140px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
       <div style={{ fontSize: 28, letterSpacing: 3, textTransform: 'uppercase', color: 'var(--osd-accent)', fontWeight: 600 }}>
         NRAO, New Mexico · June 2017 review · revisited in 2026
       </div>
-      <h1 style={{ fontFamily: 'var(--osd-font-display)', fontSize: 'var(--osd-size-hero)', fontWeight: 800, lineHeight: 1.08, margin: '28px 0 0', maxWidth: 1500 }}>
+      <h1 style={{ fontFamily: 'var(--osd-font-display)', fontSize: 'var(--osd-size-hero)', fontWeight: 800, lineHeight: 1.08, margin: '28px 0 0', maxWidth: 1180 }}>
         CARTA: taking over a struggling open-source astronomy project
       </h1>
-      <p style={{ fontSize: 36, lineHeight: 1.45, color: 'var(--osd-text)', margin: '36px 0 0', maxWidth: 1400 }}>
+      <p style={{ fontSize: 36, lineHeight: 1.45, color: 'var(--osd-text)', margin: '36px 0 0', maxWidth: 1050 }}>
         Cube Analysis and Rendering Tool for Astronomy: image visualization and analysis for radio telescopes such as ALMA, the VLA and the SKA pathfinders.
       </p>
-      <p style={{ fontSize: 28, lineHeight: 1.5, color: muted, margin: '48px 0 0' }}>
+      <p style={{ fontSize: 28, lineHeight: 1.5, color: muted, margin: '48px 0 0', maxWidth: 1050 }}>
         Grimmer Kang · Software Engineer Lead, Academia Sinica Institute of Astronomy and Astrophysics (ASIAA), Taiwan · Nov 2016 – Feb 2018
       </p>
     </div>
+    <div style={{ position: 'absolute', right: 40, bottom: 28, fontSize: 20, color: 'rgba(233, 238, 246, 0.75)' }}>Photo: Grimmer Kang · the VLA, New Mexico, 2017</div>
   </Sky>
 );
 
@@ -288,12 +260,20 @@ const Inherited: Page = () => (
 
 const WayOfWorking: Page = () => (
   <Frame eyebrow="2016 – 2017" title="First, we changed how we work">
-    <Point label="Team">built a full-stack and algorithm team in Taipei</Point>
-    <Point label="Process">Scrum, with issues and boards on GitHub and ZenHub</Point>
-    <Point label="Review">I introduced pull requests and code review</Point>
-    <Point label="Builds">continuous integration on CircleCI (Linux, Docker) and Travis CI (macOS), plus a Homebrew tap</Point>
-    <Point label="Product">with ASIAA's astronomers, rebuilt the feature map, the feature list and the feature docs</Point>
-    <Point label="Users">questionnaires for astronomers, and a competitor analysis of radio-astronomy viewers</Point>
+    <Point size={31} gap={14} label="Team">built a full-stack and algorithm team in Taipei</Point>
+    <Point size={31} gap={14} label="Process">Scrum, with issues and boards on GitHub and ZenHub</Point>
+    <Point size={31} gap={14} label="Review">I introduced pull requests and code review</Point>
+    <Point size={31} gap={14} label="Builds">continuous integration on CircleCI (Linux, Docker) and Travis CI (macOS), plus a Homebrew tap</Point>
+    <Point size={31} gap={14} label="Product">with ASIAA's astronomers, rebuilt the feature map, the feature list and the feature docs</Point>
+    <Point size={31} gap={14} label="Users">questionnaires for astronomers, and a competitor analysis of radio-astronomy viewers</Point>
+    <div style={{ marginTop: 28 }}>
+      <ColumnTitle>By the June 2017 review</ColumnTitle>
+      <div style={{ display: 'flex', gap: 28 }}>
+        <Stat value="71" label="pull requests closed by 13 June 2017" />
+        <Stat value="Fixed" label="performance problems, broken features, the build and the Python interface" />
+        <Stat value="80" label="open issues, 41 of them planned into two milestones" />
+      </div>
+    </div>
     <Source>From the June 2017 review deck and my own account.</Source>
   </Frame>
 );
@@ -311,25 +291,23 @@ const ColumnTitle = ({ children }: { children: ReactNode }) => (
 
 const Review: Page = () => (
   <Frame eyebrow="June 2017" title="A review week at NRAO, New Mexico">
-    <div style={{ display: 'flex', gap: 80 }}>
+    <div style={{ display: 'flex', gap: 64, alignItems: 'flex-start' }}>
       <div style={{ flex: 1 }}>
         <ColumnTitle>In the room</ColumnTitle>
-        <Point size={30} label="ASIAA">me, an engineer I hired, two of the institute's astronomers, and our manager (now ASIAA's deputy director)</Point>
-        <Point size={30} label="NRAO">the project lead on NRAO's side, and an engineer from the earlier development</Point>
-        <Point size={30} label="IDIA">a professor, from South Africa</Point>
-        <Point size={30} label="U. Alberta">a professor, from Canada</Point>
-      </div>
-      <div style={{ flex: 1 }}>
+        <Point size={28} label="ASIAA">me, an engineer I hired, two of the institute's astronomers, and our manager (now ASIAA's deputy director)</Point>
+        <Point size={28} label="NRAO">the project lead on NRAO's side, and an engineer from the earlier development</Point>
+        <Point size={28} label="IDIA">a professor, from South Africa</Point>
+        <Point size={28} label="U. Alberta">a professor, from Canada</Point>
+        <div style={{ height: 20 }} />
         <ColumnTitle>On the agenda</ColumnTitle>
-        <Point size={30}>What we had done, and how we built and shipped</Point>
-        <Point size={30}>Performance and the open issues</Point>
-        <Point size={30}>Where the architecture should go next</Point>
+        <Point size={28}>What we had done, and how we built and shipped</Point>
+        <Point size={28}>Performance and the open issues</Point>
+        <Point size={28}>Where the architecture should go next</Point>
       </div>
-    </div>
-    <div style={{ display: 'flex', gap: 28, marginTop: 'auto' }}>
-      <Stat value="71" label="pull requests closed by 13 June 2017" />
-      <Stat value="Fixed" label="performance problems, broken features, the build and the Python interface" />
-      <Stat value="80" label="open issues, 41 of them planned into two milestones" />
+      <figure style={{ margin: 0, width: 470 }}>
+        <img src={vlaDish} alt="A VLA radio dish under storm clouds, New Mexico" style={{ display: 'block', width: 470, height: 'auto', borderRadius: 10 }} />
+        <figcaption style={{ fontSize: 22, color: muted, marginTop: 10 }}>The VLA, on the review trip. Photo: Grimmer Kang.</figcaption>
+      </figure>
     </div>
   </Frame>
 );
