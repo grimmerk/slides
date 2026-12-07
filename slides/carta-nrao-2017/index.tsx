@@ -144,11 +144,11 @@ const Source = ({ children }: { children: ReactNode }) => (
 type Tone = 'client' | 'server' | 'closed';
 const toneColor = (t: Tone) => (t === 'server' ? serverTone : t === 'closed' ? closedTone : 'var(--osd-accent)');
 
-const Node = ({ x, y, w, h, tone, title, sub, children }: { x: number; y: number; w: number; h: number; tone: Tone; title: string; sub?: string; children?: ReactNode }) => (
+const Node = ({ x, y, w, h, tone, title, sub, dashed, children }: { x: number; y: number; w: number; h: number; tone: Tone; title: string; sub?: string; dashed?: boolean; children?: ReactNode }) => (
   <div
     style={{
       position: 'absolute', left: x, top: y, width: w, height: h, boxSizing: 'border-box',
-      border: `2px solid ${toneColor(tone)}`, borderRadius: 'var(--osd-radius)', background: 'rgba(11, 20, 36, 0.92)',
+      border: `2px ${dashed ? 'dashed' : 'solid'} ${toneColor(tone)}`, borderRadius: 'var(--osd-radius)', background: 'rgba(11, 20, 36, 0.92)',
       padding: '14px 20px', display: 'flex', flexDirection: 'column', justifyContent: children ? 'flex-start' : 'center',
     }}
   >
@@ -205,7 +205,7 @@ const Cover: Page = () => (
         CARTA: taking over a struggling open-source astronomy project
       </h1>
       <p style={{ fontSize: 36, lineHeight: 1.45, color: 'var(--osd-text)', margin: '36px 0 0', maxWidth: 1400 }}>
-        Cube Analysis and Rendering Tool for Astronomy: image visualization and analysis for ALMA, the VLA and SKA pathfinders.
+        Cube Analysis and Rendering Tool for Astronomy: image visualization and analysis for radio telescopes such as ALMA, the VLA and the SKA pathfinders.
       </p>
       <p style={{ fontSize: 28, lineHeight: 1.5, color: muted, margin: '48px 0 0' }}>
         Grimmer Kang · Software Engineer Lead, Academia Sinica Institute of Astronomy and Astrophysics (ASIAA), Taiwan · Nov 2016 – Feb 2018
@@ -229,7 +229,7 @@ const Partners: Page = () => (
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
       <Partner name="ASIAA" place="Taiwan" role="Academia Sinica Institute of Astronomy and Astrophysics. My team led software development from Nov 2016 to Feb 2018." />
       <Partner name="NRAO" place="United States" role="National Radio Astronomy Observatory. Hosted the June 2017 review in New Mexico." />
-      <Partner name="IDIA" place="South Africa" role="Inter-University Institute for Data Intensive Astronomy. Led software development after 2018." />
+      <Partner name="IDIA" place="South Africa" role="Inter-University Institute for Data Intensive Astronomy. Led software development from 2018." />
       <Partner name="U. Alberta" place="Canada" role="University of Alberta, Department of Physics." />
     </div>
     <p style={{ fontSize: 30, lineHeight: 1.5, margin: '44px 0 0', maxWidth: 1600 }}>
@@ -245,7 +245,7 @@ const Inherited: Page = () => (
       <div style={{ width: 760 }}>
         <Point>About 100K lines of C++11, JavaScript and Python</Point>
         <Point>No feature or engineering docs, few code comments, almost no build docs</Point>
-        <Point>Build scripts that no longer worked, on any platform</Point>
+        <Point>Build scripts that no longer worked</Point>
         <Point>Three clients: desktop, web and Python</Point>
         <Point>Qooxdoo, a UI framework few knew</Point>
         <Point>A Python interface that had been broken for over six months</Point>
@@ -263,7 +263,7 @@ const Inherited: Page = () => (
         }
       >
         <Group x={0} y={0} w={800} h={150} label="JAVASCRIPT UI (QOOXDOO)" />
-        <Node x={20} y={30} w={340} h={100} tone="client" title="Desktop client" sub="Qt application" />
+        <Node x={20} y={30} w={340} h={100} tone="client" title="Desktop client" sub="Qt app hosting the JS UI" />
         <Node x={450} y={30} w={330} h={100} tone="client" title="Web client" sub="in the browser" />
         <Node x={450} y={195} w={330} h={90} tone="closed" title="PureWeb" sub="closed-source middleware" />
         <Node x={0} y={340} w={540} h={250} tone="server" title="C++ server" sub="controller and state">
@@ -287,7 +287,7 @@ const WayOfWorking: Page = () => (
   <Frame eyebrow="2016 – 2017" title="First, we changed how we work">
     <Point label="Team">built a full-stack and algorithm team in Taipei</Point>
     <Point label="Process">Scrum, with issues and boards on GitHub and ZenHub</Point>
-    <Point label="Review">every change went through a pull request and code review</Point>
+    <Point label="Review">I introduced pull requests and code review</Point>
     <Point label="Builds">continuous integration on CircleCI (Linux, Docker) and Travis CI (macOS), plus a Homebrew tap</Point>
     <Point label="Product">with ASIAA's astronomers, rebuilt the feature map, the feature list and the feature docs</Point>
     <Point label="Users">questionnaires for astronomers, and a competitor analysis of radio-astronomy viewers</Point>
@@ -312,13 +312,13 @@ const Review: Page = () => (
       <div style={{ flex: 1 }}>
         <ColumnTitle>In the room</ColumnTitle>
         <Point size={30} label="ASIAA">me, an engineer I hired, two of the institute's astronomers, and our manager (now ASIAA's deputy director)</Point>
-        <Point size={30} label="NRAO">the CARTA lead, and the engineer who wrote the earlier code</Point>
+        <Point size={30} label="NRAO">the project lead on NRAO's side, and an engineer from the earlier development</Point>
         <Point size={30} label="South Africa">a professor from our partner institute</Point>
         <Point size={30} label="Canada">a professor from our partner institute</Point>
       </div>
       <div style={{ flex: 1 }}>
         <ColumnTitle>On the agenda</ColumnTitle>
-        <Point size={30}>What we had done, and how we build and ship</Point>
+        <Point size={30}>What we had done, and how we built and shipped</Point>
         <Point size={30}>Performance and the open issues</Point>
         <Point size={30}>Where the architecture should go next</Point>
       </div>
@@ -326,7 +326,7 @@ const Review: Page = () => (
     <div style={{ display: 'flex', gap: 28, marginTop: 'auto' }}>
       <Stat value="71" label="pull requests closed by 13 June 2017" />
       <Stat value="Fixed" label="the Python interface, broken for over six months" />
-      <Stat value="80" label="open issues, sorted into milestones" />
+      <Stat value="80" label="open issues, 41 of them planned into two milestones" />
     </div>
   </Frame>
 );
@@ -344,7 +344,7 @@ const BeforeAfter: Page = () => (
       <Shot src={viewerBefore} label="Before" w={719} />
       <Shot src={viewerAfter} label="After" w={817} />
     </div>
-    <Source>Screenshots from the June 2017 review deck.</Source>
+    <Source>Two of the fixes you can see: the app renamed from CartaVis to CARTA (title bars), and grid lines off by default. Screenshots from the June 2017 review deck.</Source>
   </Frame>
 );
 
@@ -352,10 +352,11 @@ const Proposal: Page = () => (
   <Frame eyebrow="Proposed in June 2017" title="One web UI, and our own server">
     <div style={{ display: 'flex', gap: 80, alignItems: 'flex-start' }}>
       <div style={{ width: 700 }}>
-        <Point>One React UI, in the browser and in an Electron desktop app</Point>
-        <Point>Clients talk to our own server over WebSocket, local or remote</Point>
+        <Point>One React UI, in the browser</Point>
+        <Point>It talks to our own server over WebSocket, local or remote</Point>
         <Point>UI state lives in JavaScript; C++ does the algorithms</Point>
-        <Point>Drop PureWeb: closed source, with licence and maintenance risk</Point>
+        <Point>Drop PureWeb: closed source, with license and maintenance risk</Point>
+        <Point>A desktop app was an open question; if kept, Electron instead of Qt</Point>
       </div>
       <Canvas
         w={860}
@@ -369,15 +370,15 @@ const Proposal: Page = () => (
       >
         <Group x={0} y={0} w={860} h={150} label="REACT UI · STATE IN JAVASCRIPT" />
         <Node x={30} y={30} w={370} h={100} tone="client" title="Browser" sub="any modern browser" />
-        <Node x={460} y={30} w={370} h={100} tone="client" title="Electron app" sub="desktop, same UI" />
+        <Node x={460} y={30} w={370} h={100} tone="client" dashed title="Desktop app?" sub="if kept: Electron, not Qt" />
         <div style={{ position: 'absolute', left: 300, top: 205, width: 260, textAlign: 'center', fontFamily: mono, fontSize: 26, color: 'var(--osd-accent)' }}>WebSocket</div>
         <Node x={0} y={320} w={860} h={130} tone="server" title="Rendering server (C++)" sub="local or remote · algorithms only · open source" />
         <div style={{ position: 'absolute', left: 0, top: 480, fontSize: 24, color: muted }}>
-          <span style={{ color: closedTone, textDecorationLine: 'line-through' }}>PureWeb</span> no closed-source middleware in the path
+          <span style={{ color: closedTone, textDecorationLine: 'line-through' }}>PureWeb</span> removed: no closed-source middleware in the path
         </div>
       </Canvas>
     </div>
-    <Source>From the June 2017 review deck; compare with the 2016 architecture two pages back.</Source>
+    <Source>From the November 2016 and June 2017 decks; compare with the 2016 architecture on page 3.</Source>
   </Frame>
 );
 
@@ -389,11 +390,11 @@ const Milestone = ({ when, children }: { when: string; children: ReactNode }) =>
 );
 
 const Today: Page = () => (
-  <Frame eyebrow="After 2018" title="Where CARTA went next">
+  <Frame eyebrow="From 2018" title="Where CARTA went next">
     <Milestone when="Feb 2018">I left ASIAA. IDIA, whose engineers joined in my last months, then led development. ASIAA has kept full-time engineers on CARTA ever since, including engineers from my team.</Milestone>
-    <Milestone when="Dec 2018">CARTA v1.0: a client–server tool, with its UI in the browser.</Milestone>
-    <Milestone when="Jul 2026">The international CARTA team won the inaugural Research Software Award at South Africa's NSTF‑South32 Awards.</Milestone>
-    <Milestone when="Dec 2026">v6.0.1, the 18th stable release, from five institutes now that AusSRC (Australia) has joined. A React and WebAssembly frontend talks to a C++ backend over WebSocket.</Milestone>
+    <Milestone when="Dec 2018">CARTA v1.0: a new client–server version, built after I left, with its UI in the browser.</Milestone>
+    <Milestone when="Jul 2026">The international CARTA team won the inaugural Research Software Award at South Africa's National Science and Technology Forum (NSTF)‑South32 Awards.</Milestone>
+    <Milestone when="Dec 2026">v6.0.1, the 18th stable release, from five institutes now that the Australian SKA Regional Centre (AusSRC) has joined. A React and WebAssembly frontend talks to a C++ backend over WebSocket.</Milestone>
     <Source>Sources: cartavis.org, github.com/CARTAvis and IDIA's news of 29 July 2026; read December 2026.</Source>
   </Frame>
 );
@@ -408,7 +409,7 @@ const Mine: Page = () => (
     <div style={{ marginTop: 48, borderLeft: '4px solid var(--osd-accent)', paddingLeft: 36 }}>
       <div style={{ fontSize: 26, letterSpacing: 2, textTransform: 'uppercase', color: muted }}>What the numbers do not show</div>
       <p style={{ fontSize: 34, lineHeight: 1.5, margin: '14px 0 0', maxWidth: 1500 }}>
-        I rebuilt the whole build from scratch: C++, Python and JavaScript, on Linux and macOS. There were almost no build docs, and the old build scripts no longer worked.
+        I rebuilt most of the build myself, from scratch: C++, Python and JavaScript, on Linux and macOS. There were almost no build docs, and the old build scripts no longer worked.
       </p>
     </div>
     <Source>Original repository, now read-only: github.com/CARTAvis/carta-archived. Counted on GitHub, December 2026.</Source>
@@ -424,7 +425,7 @@ const LookingBack: Page = () => (
       It brought together my physics training (B.S. and M.S. in Physics, National Taiwan University) and my work as a software engineer.
     </p>
     <div style={{ marginTop: 'auto', fontSize: 28, lineHeight: 1.6, color: muted }}>
-      <div style={{ color: 'var(--osd-text)', marginBottom: 18 }}>In memory of Prof. Rob Simmonds, CARTA's technical lead, who joined our June 2017 review at NRAO. He died in July 2026.</div>
+      <div style={{ color: 'var(--osd-text)', marginBottom: 18 }}>In memory of Prof. Rob Simmonds of our South African partner, who joined our June 2017 review at NRAO. He was CARTA's technical lead when he died in July 2026.</div>
       Thanks to the CARTA team at ASIAA and to our partners at NRAO, IDIA and the University of Alberta.
       <br />
       cartavis.org · github.com/CARTAvis
@@ -439,4 +440,5 @@ export const meta: SlideMeta = {
   createdAt: '2017-06-12T13:57:40.183Z',
 };
 
-export default [Cover, Partners, Inherited, WayOfWorking, Review, BeforeAfter, Proposal, Today, Mine, LookingBack] satisfies Page[];
+// My part comes before "Where CARTA went next", so the 2017 proposal is not read as what shipped.
+export default [Cover, Partners, Inherited, WayOfWorking, Review, BeforeAfter, Proposal, Mine, Today, LookingBack] satisfies Page[];
