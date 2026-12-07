@@ -265,7 +265,7 @@ const Inherited: Page = () => (
         <Group x={0} y={0} w={800} h={150} label="JAVASCRIPT UI (QOOXDOO)" />
         <Node x={20} y={30} w={340} h={100} tone="client" title="Desktop client" sub="Qt app hosting the JS UI" />
         <Node x={450} y={30} w={330} h={100} tone="client" title="Web client" sub="in the browser" />
-        <Node x={450} y={195} w={330} h={90} tone="closed" title="PureWeb" sub="closed-source middleware" />
+        <Node x={450} y={195} w={330} h={90} tone="closed" title="PureWeb" sub="commercial, closed source" />
         <Node x={0} y={340} w={540} h={250} tone="server" title="C++ server" sub="controller and state">
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 18 }}>
             <Chip>image loader</Chip>
@@ -313,8 +313,8 @@ const Review: Page = () => (
         <ColumnTitle>In the room</ColumnTitle>
         <Point size={30} label="ASIAA">me, an engineer I hired, two of the institute's astronomers, and our manager (now ASIAA's deputy director)</Point>
         <Point size={30} label="NRAO">the project lead on NRAO's side, and an engineer from the earlier development</Point>
-        <Point size={30} label="South Africa">a professor from our partner institute</Point>
-        <Point size={30} label="Canada">a professor from our partner institute</Point>
+        <Point size={30} label="IDIA">a professor, from South Africa</Point>
+        <Point size={30} label="U. Alberta">a professor, from Canada</Point>
       </div>
       <div style={{ flex: 1 }}>
         <ColumnTitle>On the agenda</ColumnTitle>
@@ -325,7 +325,7 @@ const Review: Page = () => (
     </div>
     <div style={{ display: 'flex', gap: 28, marginTop: 'auto' }}>
       <Stat value="71" label="pull requests closed by 13 June 2017" />
-      <Stat value="Fixed" label="the Python interface, broken for over six months" />
+      <Stat value="Fixed" label="performance problems, broken features, the build and the Python interface" />
       <Stat value="80" label="open issues, 41 of them planned into two milestones" />
     </div>
   </Frame>
@@ -355,12 +355,12 @@ const Proposal: Page = () => (
         <Point>One React UI, in the browser</Point>
         <Point>It talks to our own server over WebSocket, local or remote</Point>
         <Point>UI state lives in JavaScript; C++ does the algorithms</Point>
-        <Point>Drop PureWeb: closed source, with license and maintenance risk</Point>
+        <Point>Drop PureWeb: a commercial, closed-source product, with license and maintenance risk</Point>
         <Point>A desktop app was an open question; if kept, Electron instead of Qt</Point>
       </div>
       <Canvas
         w={860}
-        h={540}
+        h={640}
         arrows={
           <>
             <Arrow x1={215} y1={140} x2={215} y2={320} both />
@@ -375,6 +375,9 @@ const Proposal: Page = () => (
         <Node x={0} y={320} w={860} h={130} tone="server" title="Rendering server (C++)" sub="local or remote · algorithms only · open source" />
         <div style={{ position: 'absolute', left: 0, top: 480, fontSize: 24, color: muted }}>
           <span style={{ color: closedTone, textDecorationLine: 'line-through' }}>PureWeb</span> removed: no closed-source middleware in the path
+        </div>
+        <div style={{ position: 'absolute', left: 0, top: 540, width: 860, fontSize: 27, lineHeight: 1.45, color: 'var(--osd-text)', borderLeft: '4px solid var(--osd-accent)', paddingLeft: 20 }}>
+          CARTA has followed this direction since v1.0 (Dec 2018). That code was written after I left.
         </div>
       </Canvas>
     </div>
@@ -423,6 +426,9 @@ const LookingBack: Page = () => (
     </p>
     <p style={{ fontSize: 34, lineHeight: 1.5, color: 'var(--osd-text)', margin: '40px 0 0', maxWidth: 1450 }}>
       It brought together my physics training (B.S. and M.S. in Physics, National Taiwan University) and my work as a software engineer.
+    </p>
+    <p style={{ fontSize: 30, lineHeight: 1.5, color: muted, margin: '32px 0 0', maxWidth: 1500 }}>
+      Seen from 2026, an LLM could have rebuilt those build scripts quickly and cut the time it took to understand the code. Much of the work was tangled with features and astrophysics specs, so it would still have been hard, only easier. It was a stage of my life that mattered, and I learned a great deal from it.
     </p>
     <div style={{ marginTop: 'auto', fontSize: 28, lineHeight: 1.6, color: muted }}>
       <div style={{ color: 'var(--osd-text)', marginBottom: 18 }}>In memory of Prof. Rob Simmonds of our South African partner, who joined our June 2017 review at NRAO. He was CARTA's technical lead when he died in July 2026.</div>
