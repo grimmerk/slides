@@ -5,6 +5,9 @@ import type { ReactNode } from 'react';
 import type { DesignSystem, Page, SlideMeta } from '@open-slide/core';
 import viewerBefore from './assets/viewer-before-2017.png';
 import viewerAfter from './assets/viewer-after-2017.png';
+import newArch2017 from './assets/new-arch-2017-06.png';
+import sharedSession2017 from './assets/shared-session-2017.png';
+import pythonClient2017 from './assets/python-client-2017.png';
 
 export const design: DesignSystem = {
   palette: { bg: '#0b1424', text: '#e9eef6', accent: '#f0a35e' },
@@ -349,72 +352,46 @@ const BeforeAfter: Page = () => (
 );
 
 const Proposal: Page = () => (
-  <Frame eyebrow="Proposed in June 2017" title="One web UI, and our own server">
-    <div style={{ display: 'flex', gap: 80, alignItems: 'flex-start' }}>
-      <div style={{ width: 700 }}>
-        <Point>One React UI, in the browser</Point>
-        <Point>It talks to our own server over WebSocket, local or remote</Point>
-        <Point>UI state lives in JavaScript; C++ does the algorithms</Point>
-        <Point>Drop PureWeb: a commercial, closed-source product, with license and maintenance risk</Point>
-        <Point>A desktop app was an open question; if kept, Electron instead of Qt</Point>
+  <Frame eyebrow="Proposed at NRAO, 21 June 2017" title="One web stack, with shared sessions">
+    <div style={{ display: 'flex', gap: 64, alignItems: 'flex-start' }}>
+      <div style={{ width: 740 }}>
+        <Point size={30}>A React UI in the browser, and the same code in an Electron desktop app</Point>
+        <Point size={30}>A Node.js server (Meteor, MongoDB) in front of C++: user accounts, and sessions shared in real time</Point>
+        <Point size={30}>Python becomes a real client of the same server</Point>
+        <Point size={30}>C++ keeps the data and the algorithms, and no UI code</Point>
+        <Point size={30}>Drop PureWeb, a commercial, closed-source product</Point>
+        <div style={{ fontSize: 30, lineHeight: 1.45, marginTop: 8, borderLeft: '4px solid var(--osd-accent)', paddingLeft: 20 }}>
+          I had already built an MVP of this before the meeting.
+        </div>
       </div>
-      <Canvas
-        w={860}
-        h={640}
-        arrows={
-          <>
-            <Arrow x1={215} y1={140} x2={215} y2={320} both />
-            <Arrow x1={645} y1={140} x2={645} y2={320} both />
-          </>
-        }
-      >
-        <Group x={0} y={0} w={860} h={150} label="REACT UI · STATE IN JAVASCRIPT" />
-        <Node x={30} y={30} w={370} h={100} tone="client" title="Browser" sub="any modern browser" />
-        <Node x={460} y={30} w={370} h={100} tone="client" dashed title="Desktop app?" sub="if kept: Electron, not Qt" />
-        <div style={{ position: 'absolute', left: 300, top: 205, width: 260, textAlign: 'center', fontFamily: mono, fontSize: 26, color: 'var(--osd-accent)' }}>WebSocket</div>
-        <Node x={0} y={320} w={860} h={130} tone="server" title="Rendering server (C++)" sub="local or remote · algorithms only · open source" />
-        <div style={{ position: 'absolute', left: 0, top: 480, fontSize: 24, color: muted }}>
-          <span style={{ color: closedTone, textDecorationLine: 'line-through' }}>PureWeb</span> removed: no closed-source middleware in the path
+      <figure style={{ margin: 0, width: 836 }}>
+        <img src={newArch2017} alt="The new architecture diagram from the June 2017 meeting" style={{ display: 'block', width: 836, height: 'auto', borderRadius: 10, border: `1px solid ${line}` }} />
+        <figcaption style={{ fontSize: 22, color: muted, marginTop: 10 }}>My diagram from the meeting.</figcaption>
+        <div style={{ fontSize: 26, lineHeight: 1.45, marginTop: 22, color: 'var(--osd-text)' }}>
+          Today's CARTA keeps the core: a React UI and its own C++ server over WebSocket, no PureWeb. That code came after I left, without Meteor.
         </div>
-        <div style={{ position: 'absolute', left: 0, top: 540, width: 860, fontSize: 27, lineHeight: 1.45, color: 'var(--osd-text)', borderLeft: '4px solid var(--osd-accent)', paddingLeft: 20 }}>
-          I built a first version of this before I left (next page). CARTA has followed this direction since v1.0 (Dec 2018), written after I left.
-        </div>
-      </Canvas>
+      </figure>
     </div>
-    <Source>From the November 2016 and June 2017 decks; compare with the 2016 architecture on page 3.</Source>
+    <Source>From my 21 June 2017 meeting deck; compare with the 2016 architecture on page 3.</Source>
   </Frame>
 );
 
 const FirstVersion: Page = () => (
-  <Frame eyebrow="Jul 2017 – Feb 2018" title="After the review: the first version">
-    <div style={{ display: 'flex', gap: 80, alignItems: 'flex-start' }}>
-      <div style={{ width: 760 }}>
-        <Point>React in the browser, a Meteor server (Node.js, MongoDB), and the C++ server behind it</Point>
-        <Point>Designed so several users could share one session in real time</Point>
-        <Point>I wrote most of it: 171 of its commits</Point>
-        <Point>A newly designed Python client, and an Electron desktop prototype (Jan 2018)</Point>
+  <Frame eyebrow="Jul 2017 – Feb 2018" title="After the review: from MVP to a first version">
+    <div style={{ display: 'flex', gap: 64, alignItems: 'flex-start' }}>
+      <div style={{ width: 740 }}>
+        <Point size={30}>React UI, a Meteor server (Node.js, MongoDB), and the C++ server behind it</Point>
+        <Point size={30}>Shared sessions: a rectangle drawn in one browser appears in the other</Point>
+        <Point size={30}>A newly designed Python client can join a running session from Jupyter</Point>
+        <Point size={30}>I wrote most of it (171 commits), plus an Electron desktop prototype in Jan 2018</Point>
+        <img src={pythonClient2017} alt="Jupyter notebook: the Python client joins another user's session" style={{ display: 'block', width: 620, height: 'auto', marginTop: 4, borderRadius: 8, border: `1px solid ${line}` }} />
       </div>
-      <Canvas
-        w={840}
-        h={560}
-        arrows={
-          <>
-            <Arrow x1={145} y1={130} x2={230} y2={230} both />
-            <Arrow x1={420} y1={130} x2={420} y2={230} both />
-            <Arrow x1={695} y1={130} x2={610} y2={230} both />
-            <Arrow x1={420} y1={340} x2={420} y2={430} both />
-          </>
-        }
-      >
-        <Group x={0} y={0} w={840} h={150} label="CLIENTS" />
-        <Node x={20} y={30} w={250} h={100} tone="client" title="Browser" sub="React, Redux" />
-        <Node x={295} y={30} w={250} h={100} tone="client" title="Python client" sub="new design" />
-        <Node x={570} y={30} w={250} h={100} tone="client" dashed title="Electron app" sub="prototype" />
-        <Node x={120} y={230} w={600} h={110} tone="server" title="Meteor server (Node.js)" sub="MongoDB · sessions shared in real time" />
-        <Node x={120} y={430} w={600} h={110} tone="server" title="CARTA C++ server" sub="image data and algorithms" />
-      </Canvas>
+      <figure style={{ margin: 0, width: 836 }}>
+        <img src={sharedSession2017} alt="Two browsers sharing one CARTA session" style={{ display: 'block', width: 836, height: 'auto', borderRadius: 10, border: `1px solid ${line}` }} />
+        <figcaption style={{ fontSize: 22, color: muted, marginTop: 10 }}>Two browsers in one shared session, 2017.</figcaption>
+      </figure>
     </div>
-    <Source>github.com/CARTAvis: newCARTAMeteorApp, newCARTAPythonClient and newCARTADesktop, all read-only now. Counted December 2026.</Source>
+    <Source>Screenshots from my 2017 decks. Code: github.com/CARTAvis/newCARTAMeteorApp and two sibling repositories, read-only.</Source>
   </Frame>
 );
 
@@ -458,7 +435,7 @@ const LookingBack: Page = () => (
       One of the biggest challenges of my software career, and one of the most enjoyable projects I have worked on.
     </p>
     <p style={{ fontSize: 34, lineHeight: 1.5, color: 'var(--osd-text)', margin: '40px 0 0', maxWidth: 1450 }}>
-      It brought together my physics training (B.S. and M.S. in Physics, National Taiwan University) and my work as a software engineer.
+      It brought together my physics training (B.S. and M.S. in Physics, National Taiwan University; my M.S. thesis was on the optical system of a neutrino telescope) and my work as a software engineer.
     </p>
     <p style={{ fontSize: 30, lineHeight: 1.5, color: muted, margin: '32px 0 0', maxWidth: 1500 }}>
       Seen from 2026, an LLM could have rebuilt those build scripts quickly and cut the time it took to understand the code. Much of the work was tangled with features and astrophysics specs, so it would still have been hard, only easier. It was a stage of my life that mattered, and I learned a great deal from it.
