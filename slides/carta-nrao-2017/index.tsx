@@ -179,7 +179,7 @@ const Cover: Page = () => (
         CARTA: taking over a struggling open-source astronomy project
       </h1>
       <p style={{ fontSize: 36, lineHeight: 1.45, color: 'var(--osd-text)', margin: '36px 0 0', maxWidth: 1050 }}>
-        Cube Analysis and Rendering Tool for Astronomy: image visualization and analysis for radio telescopes such as ALMA, the VLA and the SKA pathfinders.
+        Cube Analysis and Rendering Tool for Astronomy: image visualization and analysis for radio telescopes such as ALMA, the Very Large Array (VLA) and the SKA pathfinders.
       </p>
       <p style={{ fontSize: 28, lineHeight: 1.5, color: muted, margin: '48px 0 0', maxWidth: 1050 }}>
         Grimmer Kang · Software Engineer Lead, Academia Sinica Institute of Astronomy and Astrophysics (ASIAA), Taiwan · Nov 2016 – Feb 2018
@@ -205,7 +205,7 @@ const Partners: Page = () => (
       <Partner name="ASIAA" place="Taiwan" role="Academia Sinica Institute of Astronomy and Astrophysics. My team led software development from Nov 2016 to Feb 2018." />
       <Partner name="NRAO" place="United States" role="National Radio Astronomy Observatory. Hosted the June 2017 review in New Mexico." />
       <Partner name="IDIA" place="South Africa" role="Inter-University Institute for Data Intensive Astronomy. Led software development from 2018." />
-      <Partner name="U. Alberta" place="Canada" role="University of Alberta, Department of Physics." />
+      <Partner name="U. Alberta" place="Canada" role="University of Alberta, Department of Physics. A professor joined the June 2017 review." />
     </div>
     <p style={{ fontSize: 30, lineHeight: 1.5, margin: '44px 0 0', maxWidth: 1600 }}>
       Throughout 2016–2018 we held regular calls with the partners, mostly to clarify features and plan the roadmap. My team drafted the milestones and aligned them with NRAO, IDIA and the University of Alberta.
@@ -254,13 +254,13 @@ const Inherited: Page = () => (
         <Node x={590} y={420} w={210} h={100} tone="client" title="Python" sub="scripting client" />
       </Canvas>
     </div>
-    <Source>Architecture redrawn from my November 2016 proposal deck.</Source>
+    <Source>Architecture redrawn from my November 2016 and June 2017 decks.</Source>
   </Frame>
 );
 
 const WayOfWorking: Page = () => (
   <Frame eyebrow="2016 – 2017" title="First, we changed how we work">
-    <Point size={31} gap={14} label="Team">built a full-stack and algorithm team in Taipei</Point>
+    <Point size={31} gap={14} label="Team">I built a full-stack and algorithm team in Taipei</Point>
     <Point size={31} gap={14} label="Process">Scrum, with issues and boards on GitHub and ZenHub</Point>
     <Point size={31} gap={14} label="Review">I introduced pull requests and code review</Point>
     <Point size={31} gap={14} label="Builds">continuous integration on CircleCI (Linux, Docker) and Travis CI (macOS), plus a Homebrew tap</Point>
@@ -269,8 +269,8 @@ const WayOfWorking: Page = () => (
     <div style={{ marginTop: 28 }}>
       <ColumnTitle>By the June 2017 review</ColumnTitle>
       <div style={{ display: 'flex', gap: 28 }}>
-        <Stat value="71" label="pull requests closed by 13 June 2017" />
-        <Stat value="Fixed" label="performance problems, broken features, the build and the Python interface" />
+        <Stat value="71" label="pull requests closed by the team by 13 June 2017" />
+        <Stat value="Fixed" label="some performance problems, many broken features, the build and the Python interface" />
         <Stat value="80" label="open issues, 41 of them planned into two milestones" />
       </div>
     </div>
@@ -325,7 +325,7 @@ const BeforeAfter: Page = () => (
       <Shot src={viewerBefore} label="Before" w={719} />
       <Shot src={viewerAfter} label="After" w={817} />
     </div>
-    <Source>Two of the fixes you can see: the app renamed from CartaVis to CARTA (title bars), and grid lines off by default. Screenshots from the June 2017 review deck.</Source>
+    <Source>One fix you can see: grid lines are off by default. Screenshots from the June 2017 review deck.</Source>
   </Frame>
 );
 
@@ -334,19 +334,19 @@ const Proposal: Page = () => (
     <div style={{ display: 'flex', gap: 64, alignItems: 'flex-start' }}>
       <div style={{ width: 740 }}>
         <Point size={30}>A React UI in the browser, and the same code in an Electron desktop app</Point>
-        <Point size={30}>A Node.js server (Meteor, MongoDB) in front of C++: user accounts, and sessions shared in real time</Point>
+        <Point size={30}>A Node.js server (Meteor, a real-time JavaScript framework, with MongoDB) in front of C++: user accounts, and sessions shared in real time</Point>
         <Point size={30}>Python becomes a real client of the same server</Point>
         <Point size={30}>C++ keeps the data and the algorithms, and no UI code</Point>
         <Point size={30}>Drop PureWeb, a commercial, closed-source product</Point>
         <div style={{ fontSize: 30, lineHeight: 1.45, marginTop: 8, borderLeft: '4px solid var(--osd-accent)', paddingLeft: 20 }}>
-          I had already built an MVP of this before the meeting.
+          Before the meeting I had already built a minimum viable product (MVP) of the browser – Meteor – C++ path. The public repository starts in July 2017.
         </div>
       </div>
       <figure style={{ margin: 0, width: 836 }}>
         <img src={newArch2017} alt="The new architecture diagram from the June 2017 meeting" style={{ display: 'block', width: 836, height: 'auto', borderRadius: 10, border: `1px solid ${line}` }} />
         <figcaption style={{ fontSize: 22, color: muted, marginTop: 10 }}>My diagram from the meeting.</figcaption>
         <div style={{ fontSize: 26, lineHeight: 1.45, marginTop: 22, color: 'var(--osd-text)' }}>
-          Today's CARTA keeps the core: a React UI and its own C++ server over WebSocket, no PureWeb. That code came after I left, without Meteor.
+          Today's CARTA has a similar shape: a React UI talking to its own C++ server over WebSocket, with no PureWeb. Other engineers wrote that code after I left, without Meteor.
         </div>
       </figure>
     </div>
@@ -360,9 +360,10 @@ const FirstVersion: Page = () => (
       <div style={{ width: 740 }}>
         <Point size={30}>React UI, a Meteor server (Node.js, MongoDB), and the C++ server behind it</Point>
         <Point size={30}>Shared sessions: a rectangle drawn in one browser appears in the other</Point>
-        <Point size={30}>A newly designed Python client can join a running session from Jupyter</Point>
-        <Point size={30}>I wrote most of it (171 commits), plus an Electron desktop prototype in Jan 2018</Point>
-        <img src={pythonClient2017} alt="Jupyter notebook: the Python client joins another user's session" style={{ display: 'block', width: 620, height: 'auto', marginTop: 4, borderRadius: 8, border: `1px solid ${line}` }} />
+        <Point size={30}>I designed and wrote a new Python client; it can join a running session from a Jupyter notebook</Point>
+        <Point size={30}>I wrote most of the new version (171 commits) and started an Electron desktop prototype in Jan 2018</Point>
+        <img src={pythonClient2017} alt="Jupyter notebook: the Python client joins another user's session" style={{ display: 'block', width: 740, height: 'auto', marginTop: 6, borderRadius: 8, border: `1px solid ${line}` }} />
+        <div style={{ fontSize: 22, color: muted, marginTop: 10 }}>The new Python client in a Jupyter notebook, joining another user's session.</div>
       </div>
       <figure style={{ margin: 0, width: 836 }}>
         <img src={sharedSession2017} alt="Two browsers sharing one CARTA session" style={{ display: 'block', width: 836, height: 'auto', borderRadius: 10, border: `1px solid ${line}` }} />
@@ -383,7 +384,7 @@ const Milestone = ({ when, children }: { when: string; children: ReactNode }) =>
 const Today: Page = () => (
   <Frame eyebrow="From 2018" title="Where CARTA went next">
     <Milestone when="Feb 2018">I left ASIAA. IDIA, whose engineers joined in my last months, then led development. ASIAA has kept full-time engineers on CARTA ever since, including engineers from my team.</Milestone>
-    <Milestone when="Dec 2018">CARTA v1.0: a new client–server version, built after I left, with its UI in the browser.</Milestone>
+    <Milestone when="Dec 2018">CARTA v1.0: a new codebase, written after I left, with its UI in the browser. My Meteor version was not carried over.</Milestone>
     <Milestone when="Jul 2026">The international CARTA team won the inaugural Research Software Award at South Africa's National Science and Technology Forum (NSTF)‑South32 Awards.</Milestone>
     <Milestone when="Dec 2026">v6.0.1, the 18th stable release, from five institutes now that the Australian SKA Regional Centre (AusSRC) has joined. A React and WebAssembly frontend talks to a C++ backend over WebSocket.</Milestone>
     <Source>Sources: cartavis.org, github.com/CARTAvis and IDIA's news of 29 July 2026; read December 2026.</Source>
@@ -400,7 +401,7 @@ const Mine: Page = () => (
     <div style={{ marginTop: 48, borderLeft: '4px solid var(--osd-accent)', paddingLeft: 36 }}>
       <div style={{ fontSize: 26, letterSpacing: 2, textTransform: 'uppercase', color: muted }}>What the numbers do not show</div>
       <p style={{ fontSize: 34, lineHeight: 1.5, margin: '14px 0 0', maxWidth: 1500 }}>
-        I rebuilt most of the build myself, from scratch: C++, Python and JavaScript, on Linux and macOS. There were almost no build docs, and the old build scripts no longer worked.
+        I rebuilt most of the build system myself, from scratch: C++, Python and JavaScript, on Linux and macOS. There were almost no build docs, and the old build scripts no longer worked.
       </p>
     </div>
     <Source>Original repository, now read-only: github.com/CARTAvis/carta-archived. Counted on GitHub, December 2026.</Source>
@@ -409,17 +410,17 @@ const Mine: Page = () => (
 
 const LookingBack: Page = () => (
   <Frame eyebrow="Looking back" title="Why CARTA still matters to me">
-    <p style={{ fontFamily: 'var(--osd-font-display)', fontSize: 52, fontWeight: 700, lineHeight: 1.3, margin: 0, maxWidth: 1500 }}>
+    <p style={{ fontFamily: 'var(--osd-font-display)', fontSize: 48, fontWeight: 700, lineHeight: 1.3, margin: 0, maxWidth: 1500 }}>
       One of the biggest challenges of my software career, and one of the most enjoyable projects I have worked on.
     </p>
-    <p style={{ fontSize: 34, lineHeight: 1.5, color: 'var(--osd-text)', margin: '40px 0 0', maxWidth: 1450 }}>
-      It brought together my physics training (B.S. and M.S. in Physics, National Taiwan University; my M.S. thesis was on the optical system of a neutrino telescope) and my work as a software engineer.
+    <p style={{ fontSize: 31, lineHeight: 1.5, color: 'var(--osd-text)', margin: '32px 0 0', maxWidth: 1500 }}>
+      It brought together my physics training and my work as a software engineer. I studied physics at National Taiwan University (B.S. and M.S.); my master's thesis was on the optical system of a neutrino telescope. It was a stage of my life that mattered, and I learned a great deal from it.
     </p>
-    <p style={{ fontSize: 30, lineHeight: 1.5, color: muted, margin: '32px 0 0', maxWidth: 1500 }}>
-      Seen from 2026, an LLM could have rebuilt those build scripts quickly and cut the time it took to understand the code. Much of the work was tangled with features and astrophysics specs, so it would still have been hard, only easier. It was a stage of my life that mattered, and I learned a great deal from it.
+    <p style={{ fontSize: 28, lineHeight: 1.5, color: muted, margin: '24px 0 0', maxWidth: 1500 }}>
+      Seen from 2026, a large language model (LLM) would have rebuilt the broken build scripts quickly and helped me read the old code faster. But much of the work was tied to features and astrophysics requirements, so it would still have been hard, just less so.
     </p>
-    <div style={{ marginTop: 'auto', fontSize: 28, lineHeight: 1.6, color: muted }}>
-      <div style={{ color: 'var(--osd-text)', marginBottom: 18 }}>In memory of Prof. Rob Simmonds of our South African partner, who joined our June 2017 review at NRAO. He was CARTA's technical lead when he died in July 2026.</div>
+    <div style={{ marginTop: 'auto', paddingTop: 28, fontSize: 26, lineHeight: 1.55, color: muted }}>
+      <div style={{ color: 'var(--osd-text)', marginBottom: 14 }}>In memory of Prof. Rob Simmonds of IDIA, who joined our June 2017 review at NRAO and was CARTA's technical lead until his death in July 2026.</div>
       Thanks to the CARTA team at ASIAA and to our partners at NRAO, IDIA and the University of Alberta.
       <br />
       cartavis.org · github.com/CARTAvis
