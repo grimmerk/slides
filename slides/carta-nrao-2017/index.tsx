@@ -205,7 +205,7 @@ const Partners: Page = () => (
       <Partner name="ASIAA" place="Taiwan" role="Academia Sinica Institute of Astronomy and Astrophysics. My team led software development from Nov 2016 to Feb 2018." />
       <Partner name="NRAO" place="United States" role="National Radio Astronomy Observatory. Hosted the June 2017 review in New Mexico." />
       <Partner name="IDIA" place="South Africa" role="Inter-University Institute for Data Intensive Astronomy. Led software development from 2018." />
-      <Partner name="U. Alberta" place="Canada" role="University of Alberta, Department of Physics. A professor joined the June 2017 review." />
+      <Partner name="U. Alberta" place="Canada" role="University of Alberta, Department of Physics. A partner from before I joined; a professor came to the June 2017 review." />
     </div>
     <p style={{ fontSize: 30, lineHeight: 1.5, margin: '44px 0 0', maxWidth: 1600 }}>
       Throughout 2016–2018 we held regular calls with the partners, mostly to clarify features and plan the roadmap. My team drafted the milestones and aligned them with NRAO, IDIA and the University of Alberta.
