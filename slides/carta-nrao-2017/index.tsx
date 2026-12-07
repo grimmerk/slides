@@ -390,7 +390,7 @@ const Milestone = ({ when, children }: { when: string; children: ReactNode }) =>
 
 const Today: Page = () => (
   <Frame eyebrow="After 2018" title="Where CARTA went next">
-    <Milestone when="Feb 2018">I left ASIAA. IDIA in South Africa led development; ASIAA kept contributing, including engineers from my team.</Milestone>
+    <Milestone when="Feb 2018">I left ASIAA. IDIA, whose engineers joined in my last months, then led development; ASIAA kept contributing, including engineers from my team.</Milestone>
     <Milestone when="Dec 2018">CARTA v1.0: a client–server tool, with its UI in the browser.</Milestone>
     <Milestone when="Jul 2026">The international CARTA team won the inaugural Research Software Award at South Africa's NSTF‑South32 Awards.</Milestone>
     <Milestone when="Dec 2026">v6.0.1, the 18th stable release, from five institutes now that AusSRC (Australia) has joined. A React and WebAssembly frontend talks to a C++ backend over WebSocket.</Milestone>
