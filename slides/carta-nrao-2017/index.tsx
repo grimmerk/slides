@@ -377,11 +377,44 @@ const Proposal: Page = () => (
           <span style={{ color: closedTone, textDecorationLine: 'line-through' }}>PureWeb</span> removed: no closed-source middleware in the path
         </div>
         <div style={{ position: 'absolute', left: 0, top: 540, width: 860, fontSize: 27, lineHeight: 1.45, color: 'var(--osd-text)', borderLeft: '4px solid var(--osd-accent)', paddingLeft: 20 }}>
-          CARTA has followed this direction since v1.0 (Dec 2018). That code was written after I left.
+          I built a first version of this before I left (next page). CARTA has followed this direction since v1.0 (Dec 2018), written after I left.
         </div>
       </Canvas>
     </div>
     <Source>From the November 2016 and June 2017 decks; compare with the 2016 architecture on page 3.</Source>
+  </Frame>
+);
+
+const FirstVersion: Page = () => (
+  <Frame eyebrow="Jul 2017 – Feb 2018" title="After the review: the first version">
+    <div style={{ display: 'flex', gap: 80, alignItems: 'flex-start' }}>
+      <div style={{ width: 760 }}>
+        <Point>React in the browser, a Meteor server (Node.js, MongoDB), and the C++ server behind it</Point>
+        <Point>Designed so several users could share one session in real time</Point>
+        <Point>I wrote most of it: 171 of its commits</Point>
+        <Point>A newly designed Python client, and an Electron desktop prototype (Jan 2018)</Point>
+      </div>
+      <Canvas
+        w={840}
+        h={560}
+        arrows={
+          <>
+            <Arrow x1={145} y1={130} x2={230} y2={230} both />
+            <Arrow x1={420} y1={130} x2={420} y2={230} both />
+            <Arrow x1={695} y1={130} x2={610} y2={230} both />
+            <Arrow x1={420} y1={340} x2={420} y2={430} both />
+          </>
+        }
+      >
+        <Group x={0} y={0} w={840} h={150} label="CLIENTS" />
+        <Node x={20} y={30} w={250} h={100} tone="client" title="Browser" sub="React, Redux" />
+        <Node x={295} y={30} w={250} h={100} tone="client" title="Python client" sub="new design" />
+        <Node x={570} y={30} w={250} h={100} tone="client" dashed title="Electron app" sub="prototype" />
+        <Node x={120} y={230} w={600} h={110} tone="server" title="Meteor server (Node.js)" sub="MongoDB · sessions shared in real time" />
+        <Node x={120} y={430} w={600} h={110} tone="server" title="CARTA C++ server" sub="image data and algorithms" />
+      </Canvas>
+    </div>
+    <Source>github.com/CARTAvis: newCARTAMeteorApp, newCARTAPythonClient and newCARTADesktop, all read-only now. Counted December 2026.</Source>
   </Frame>
 );
 
@@ -447,4 +480,4 @@ export const meta: SlideMeta = {
 };
 
 // My part comes before "Where CARTA went next", so the 2017 proposal is not read as what shipped.
-export default [Cover, Partners, Inherited, WayOfWorking, Review, BeforeAfter, Proposal, Mine, Today, LookingBack] satisfies Page[];
+export default [Cover, Partners, Inherited, WayOfWorking, Review, BeforeAfter, Proposal, FirstVersion, Mine, Today, LookingBack] satisfies Page[];
