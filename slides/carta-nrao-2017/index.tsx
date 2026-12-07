@@ -232,6 +232,9 @@ const Partners: Page = () => (
       <Partner name="IDIA" place="South Africa" role="Inter-University Institute for Data Intensive Astronomy. Led software development after 2018." />
       <Partner name="U. Alberta" place="Canada" role="University of Alberta, Department of Physics." />
     </div>
+    <p style={{ fontSize: 30, lineHeight: 1.5, margin: '44px 0 0', maxWidth: 1600 }}>
+      Throughout 2016–2018 we held regular calls with the partners, mostly to clarify features and plan the roadmap. My team drafted the milestones and aligned them with NRAO, IDIA and the University of Alberta.
+    </p>
     <Source>CARTA is open source: github.com/CARTAvis · cartavis.org</Source>
   </Frame>
 );
@@ -286,8 +289,9 @@ const WayOfWorking: Page = () => (
     <Point label="Process">Scrum, with issues and boards on GitHub and ZenHub</Point>
     <Point label="Review">every change went through a pull request and code review</Point>
     <Point label="Builds">continuous integration on CircleCI (Linux, Docker) and Travis CI (macOS), plus a Homebrew tap</Point>
+    <Point label="Product">with ASIAA's astronomers, rebuilt the feature map, the feature list and the feature docs</Point>
     <Point label="Users">questionnaires for astronomers, and a competitor analysis of radio-astronomy viewers</Point>
-    <Source>From the June 2017 review deck.</Source>
+    <Source>From the June 2017 review deck and my own account.</Source>
   </Frame>
 );
 
