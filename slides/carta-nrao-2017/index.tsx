@@ -36,6 +36,62 @@ const SKY = [
   'radial-gradient(ellipse at 78% 18%, rgba(91, 141, 239, 0.22) 0%, transparent 55%)',
 ].join(', ');
 
+// Contour lines, as a radio-astronomy image shows them (CARTA draws these itself): a few lumpy
+// closed curves around one peak, generated once so every page shares the same shape.
+const contourPath = (k: number) => {
+  const pts: string[] = [];
+  for (let i = 0; i <= 72; i++) {
+    const t = (i / 72) * Math.PI * 2;
+    const r = (46 + k * 44) * (1 + 0.13 * Math.sin(3 * t + k * 0.7) + 0.07 * Math.cos(5 * t - k * 0.4));
+    pts.push(`${(r * Math.cos(t) * 1.25).toFixed(1)},${(r * Math.sin(t)).toFixed(1)}`);
+  }
+  return `M${pts.join(' L')} Z`;
+};
+const CONTOURS = [1, 2, 3, 4, 5, 6, 7].map(contourPath);
+
+const Contours = ({ x, y, scale = 1, opacity = 0.16 }: { x: number; y: number; scale?: number; opacity?: number }) => (
+  <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }}>
+    <g transform={`translate(${x} ${y}) scale(${scale})`} fill="none" stroke={serverTone} strokeWidth={2 / scale} opacity={opacity}>
+      {CONTOURS.map((d, i) => (
+        <path key={i} d={d} strokeOpacity={1 - i * 0.11} />
+      ))}
+    </g>
+  </svg>
+);
+
+// One radio dish in silhouette: bowl, feed legs, pedestal. (x, y) is where it stands.
+const Dish = ({ x, y, s = 1, tilt = -28 }: { x: number; y: number; s?: number; tilt?: number }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path d="M -14 0 L -6 -78 L 6 -78 L 14 0 Z" />
+    <rect x={-26} y={-6} width={52} height={6} />
+    <g transform={`translate(0 -86) rotate(${tilt})`}>
+      <path d="M -72 -6 Q 0 46 72 -6 L 66 -2 Q 0 36 -66 -2 Z" />
+      <path d="M -66 -4 Q 0 34 66 -4 Q 0 22 -66 -4 Z" opacity={0.55} />
+      <line x1={-62} y1={-4} x2={0} y2={-58} stroke="currentColor" strokeWidth={3} />
+      <line x1={62} y1={-4} x2={0} y2={-58} stroke="currentColor" strokeWidth={3} />
+      <circle cx={0} cy={-60} r={6} />
+    </g>
+  </g>
+);
+
+// The VLA's dishes stand in a long row on the New Mexico plain; a few of them on the horizon.
+// The horizon glow is a CSS gradient, not an SVG <linearGradient>: an SVG id would repeat in
+// every thumbnail of this page.
+const DishArray = () => (
+  <>
+    <div style={{ position: 'absolute', left: 0, right: 0, top: 860, height: 220, background: 'linear-gradient(rgba(19, 32, 58, 0), #13203a)', pointerEvents: 'none' }} />
+    <svg width={1920} height={1080} style={{ position: 'absolute', inset: 0, pointerEvents: 'none', color: '#2d4473' }}>
+      <g fill="currentColor">
+        <Dish x={1180} y={1000} s={0.72} />
+        <Dish x={1340} y={990} s={0.86} />
+        <Dish x={1520} y={1010} s={1.05} />
+        <Dish x={1730} y={1030} s={1.3} />
+      </g>
+      <rect x={0} y={1000} width={1920} height={80} fill="#0d182c" />
+    </svg>
+  </>
+);
+
 const Sky = ({ children }: { children: ReactNode }) => (
   <div
     style={{
@@ -56,6 +112,7 @@ const Sky = ({ children }: { children: ReactNode }) => (
 // Eyebrow + heading + body, inside the deck's 140px / 110px padding.
 const Frame = ({ eyebrow, title, children }: { eyebrow: string; title: string; children: ReactNode }) => (
   <Sky>
+    <Contours x={1880} y={1040} scale={0.9} opacity={0.13} />
     <div style={{ position: 'absolute', inset: '110px 140px', display: 'flex', flexDirection: 'column' }}>
       <div style={{ fontSize: 26, letterSpacing: 3, textTransform: 'uppercase', color: 'var(--osd-accent)', fontWeight: 600 }}>
         {eyebrow}
@@ -138,6 +195,8 @@ const Canvas = ({ w, h, arrows, children }: { w: number; h: number; arrows: Reac
 
 const Cover: Page = () => (
   <Sky>
+    <Contours x={1560} y={300} scale={1.05} opacity={0.2} />
+    <DishArray />
     <div style={{ position: 'absolute', inset: '0 140px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
       <div style={{ fontSize: 28, letterSpacing: 3, textTransform: 'uppercase', color: 'var(--osd-accent)', fontWeight: 600 }}>
         NRAO, New Mexico · June 2017 review · revisited in 2026
@@ -182,9 +241,10 @@ const Inherited: Page = () => (
     <div style={{ display: 'flex', gap: 80, alignItems: 'flex-start' }}>
       <div style={{ width: 760 }}>
         <Point>About 100K lines of C++11, JavaScript and Python</Point>
-        <Point>Almost no documentation to start from</Point>
-        <Point>Three clients to keep alive: desktop, web and Python</Point>
-        <Point>A UI framework (Qooxdoo) that few developers knew</Point>
+        <Point>No feature or engineering docs, few code comments, almost no build docs</Point>
+        <Point>Build scripts that no longer worked, on any platform</Point>
+        <Point>Three clients: desktop, web and Python</Point>
+        <Point>Qooxdoo, a UI framework few knew</Point>
         <Point>A Python interface that had been broken for over six months</Point>
       </div>
       <Canvas
@@ -247,9 +307,10 @@ const Review: Page = () => (
     <div style={{ display: 'flex', gap: 80 }}>
       <div style={{ flex: 1 }}>
         <ColumnTitle>In the room</ColumnTitle>
-        <Point size={30}>NRAO's CARTA lead, and the engineer who wrote the earlier code</Point>
-        <Point size={30}>A professor from our South African partner</Point>
-        <Point size={30}>A professor from our Canadian partner</Point>
+        <Point size={30} label="ASIAA">me, an engineer I hired, two of the institute's astronomers, and our manager (now ASIAA's deputy director)</Point>
+        <Point size={30} label="NRAO">the CARTA lead, and the engineer who wrote the earlier code</Point>
+        <Point size={30} label="South Africa">a professor from our partner institute</Point>
+        <Point size={30} label="Canada">a professor from our partner institute</Point>
       </div>
       <div style={{ flex: 1 }}>
         <ColumnTitle>On the agenda</ColumnTitle>
@@ -327,18 +388,24 @@ const Today: Page = () => (
   <Frame eyebrow="After 2018" title="Where CARTA went next">
     <Milestone when="Feb 2018">I left ASIAA. IDIA in South Africa led development; ASIAA kept contributing, including engineers from my team.</Milestone>
     <Milestone when="Dec 2018">CARTA v1.0: a client–server tool, with its UI in the browser.</Milestone>
-    <Milestone when="Dec 2026">v6.0.1, the 18th stable release. A React, TypeScript and WebAssembly frontend talks to a C++ backend over WebSocket and Protocol Buffers.</Milestone>
-    <Milestone when="Today">Five institutes, with AusSRC (Australia) now on board. A desktop version for one user and a server version for many.</Milestone>
-    <Source>Sources: cartavis.org and github.com/CARTAvis, read December 2026.</Source>
+    <Milestone when="Jul 2026">The international CARTA team won the inaugural Research Software Award at South Africa's NSTF‑South32 Awards.</Milestone>
+    <Milestone when="Dec 2026">v6.0.1, the 18th stable release, from five institutes now that AusSRC (Australia) has joined. A React and WebAssembly frontend talks to a C++ backend over WebSocket.</Milestone>
+    <Source>Sources: cartavis.org, github.com/CARTAvis and IDIA's news of 29 July 2026; read December 2026.</Source>
   </Frame>
 );
 
 const Mine: Page = () => (
   <Frame eyebrow="Nov 2016 – Feb 2018" title="My part, in numbers">
-    <div style={{ display: 'flex', gap: 32, margin: 'auto 0' }}>
+    <div style={{ display: 'flex', gap: 32 }}>
       <Stat value="476" label="commits, the most of any contributor to the original repository" />
       <Stat value="43" label="pull requests opened, 38 of them merged" />
       <Stat value="15" label="months leading the CARTA team at ASIAA" />
+    </div>
+    <div style={{ marginTop: 48, borderLeft: '4px solid var(--osd-accent)', paddingLeft: 36 }}>
+      <div style={{ fontSize: 26, letterSpacing: 2, textTransform: 'uppercase', color: muted }}>What the numbers do not show</div>
+      <p style={{ fontSize: 34, lineHeight: 1.5, margin: '14px 0 0', maxWidth: 1500 }}>
+        I rebuilt the whole build from scratch: C++, Python and JavaScript, on Linux and macOS. There were almost no build docs, and the old build scripts no longer worked.
+      </p>
     </div>
     <Source>Original repository, now read-only: github.com/CARTAvis/carta-archived. Counted on GitHub, December 2026.</Source>
   </Frame>
@@ -353,6 +420,7 @@ const LookingBack: Page = () => (
       It brought together my physics training (B.S. and M.S. in Physics, National Taiwan University) and my work as a software engineer.
     </p>
     <div style={{ marginTop: 'auto', fontSize: 28, lineHeight: 1.6, color: muted }}>
+      <div style={{ color: 'var(--osd-text)', marginBottom: 18 }}>In memory of Prof. Rob Simmonds, CARTA's technical lead, who joined our June 2017 review at NRAO. He died in July 2026.</div>
       Thanks to the CARTA team at ASIAA and to our partners at NRAO, IDIA and the University of Alberta.
       <br />
       cartavis.org · github.com/CARTAvis
