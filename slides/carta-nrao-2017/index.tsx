@@ -260,7 +260,7 @@ const Inherited: Page = () => (
 
 const WayOfWorking: Page = () => (
   <Frame eyebrow="2016 – 2017" title="First, we changed how we work">
-    <Point size={31} gap={14} label="Team">I built a full-stack and algorithm team in Taipei</Point>
+    <Point size={31} gap={14} label="Team">I built a full-stack and algorithm team in Taipei; a front-end engineer joined in my last months</Point>
     <Point size={31} gap={14} label="Process">Scrum, with issues and boards on GitHub and ZenHub</Point>
     <Point size={31} gap={14} label="Review">I introduced pull requests and code review</Point>
     <Point size={31} gap={14} label="Builds">continuous integration on CircleCI (Linux, Docker) and Travis CI (macOS), plus a Homebrew tap</Point>
@@ -294,7 +294,7 @@ const Review: Page = () => (
     <div style={{ display: 'flex', gap: 64, alignItems: 'flex-start' }}>
       <div style={{ flex: 1 }}>
         <ColumnTitle>In the room</ColumnTitle>
-        <Point size={28} label="ASIAA">me, an engineer I hired, two of the institute's astronomers, and our manager (now ASIAA's deputy director)</Point>
+        <Point size={28} label="ASIAA">me, two engineers from my team, two of the institute's astronomers, and our manager (now ASIAA's deputy director)</Point>
         <Point size={28} label="NRAO">the project lead on NRAO's side, and an engineer from the earlier development</Point>
         <Point size={28} label="IDIA">a professor, from South Africa</Point>
         <Point size={28} label="U. Alberta">a professor, from Canada</Point>
