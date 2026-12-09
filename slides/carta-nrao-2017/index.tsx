@@ -395,7 +395,7 @@ const Mine: Page = () => (
   <Frame eyebrow="Nov 2016 – Feb 2018" title="My part, in numbers">
     <div style={{ display: 'flex', gap: 32 }}>
       <Stat value="1,000+" label="commits across the CARTA repositories; the most of anyone on the original one" />
-      <Stat value="48" label="pull requests opened (42 merged), and 44 reviewed" />
+      <Stat value="44" label="pull requests reviewed, plus 48 of my own (42 merged)" />
       <Stat value="15" label="months leading the CARTA team at ASIAA" />
     </div>
     <div style={{ marginTop: 48, borderLeft: '4px solid var(--osd-accent)', paddingLeft: 36 }}>
