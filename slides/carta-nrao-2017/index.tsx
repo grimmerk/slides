@@ -189,10 +189,15 @@ const Cover: Page = () => (
   </Sky>
 );
 
-const Partner = ({ name, place, role }: { name: string; place: string; role: string }) => (
+// A link that keeps the surrounding text colour, so footers and cards stay calm; underlined so it reads as a link.
+const L = ({ href, children }: { href: string; children: ReactNode }) => (
+  <a href={href} target="_blank" rel="noreferrer" style={{ color: 'inherit', textDecorationLine: 'underline', textUnderlineOffset: 4 }}>{children}</a>
+);
+
+const Partner = ({ name, place, role, href }: { name: string; place: string; role: string; href: string }) => (
   <div style={{ background: panel, border: `1px solid ${line}`, borderRadius: 'var(--osd-radius)', padding: '28px 34px' }}>
     <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 24 }}>
-      <span style={{ fontSize: 40, fontWeight: 800 }}>{name}</span>
+      <span style={{ fontSize: 40, fontWeight: 800 }}><L href={href}>{name}</L></span>
       <span style={{ fontSize: 24, color: 'var(--osd-accent)', letterSpacing: 1 }}>{place}</span>
     </div>
     <div style={{ fontSize: 28, lineHeight: 1.45, color: muted, marginTop: 12 }}>{role}</div>
@@ -202,15 +207,15 @@ const Partner = ({ name, place, role }: { name: string; place: string; role: str
 const Partners: Page = () => (
   <Frame eyebrow="The project" title="One tool, four institutes, three continents">
     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 32 }}>
-      <Partner name="ASIAA" place="Taiwan" role="Academia Sinica Institute of Astronomy and Astrophysics. My team led software development from Nov 2016 to Feb 2018." />
-      <Partner name="NRAO" place="United States" role="National Radio Astronomy Observatory. Hosted the June 2017 review in New Mexico." />
-      <Partner name="IDIA" place="South Africa" role="Inter-University Institute for Data Intensive Astronomy. Led software development from 2018." />
-      <Partner name="U. Alberta" place="Canada" role="University of Alberta, Department of Physics. A partner from before I joined; a professor came to the June 2017 review." />
+      <Partner name="ASIAA" href="https://www.asiaa.sinica.edu.tw/" place="Taiwan" role="Academia Sinica Institute of Astronomy and Astrophysics. My team led software development from Nov 2016 to Feb 2018." />
+      <Partner name="NRAO" href="https://public.nrao.edu/" place="United States" role="National Radio Astronomy Observatory. Hosted the June 2017 review in New Mexico." />
+      <Partner name="IDIA" href="https://www.idia.ac.za/" place="South Africa" role="Inter-University Institute for Data Intensive Astronomy. Led software development from 2018." />
+      <Partner name="U. Alberta" href="https://www.ualberta.ca/en/physics/" place="Canada" role="University of Alberta, Department of Physics. A partner from before I joined; a professor came to the June 2017 review." />
     </div>
     <p style={{ fontSize: 30, lineHeight: 1.5, margin: '44px 0 0', maxWidth: 1600 }}>
       Throughout 2016–2018 we held regular calls with the partners, mostly to clarify features and plan the roadmap. My team drafted the milestones and aligned them with NRAO, IDIA and the University of Alberta.
     </p>
-    <Source>CARTA is open source: github.com/CARTAvis · cartavis.org</Source>
+    <Source>CARTA is open source: <L href="https://github.com/CARTAvis">github.com/CARTAvis</L> · <L href="https://cartavis.org/">cartavis.org</L></Source>
   </Frame>
 );
 
@@ -370,7 +375,7 @@ const FirstVersion: Page = () => (
         <figcaption style={{ fontSize: 22, color: muted, marginTop: 10 }}>Two browsers in one shared session, 2017.</figcaption>
       </figure>
     </div>
-    <Source>Screenshots from my 2017 decks. Code: github.com/CARTAvis/newCARTAMeteorApp and two sibling repositories, read-only.</Source>
+    <Source>Screenshots from my 2017 decks. Code: <L href="https://github.com/CARTAvis/newCARTAMeteorApp">github.com/CARTAvis/newCARTAMeteorApp</L> and two sibling repositories, read-only.</Source>
   </Frame>
 );
 
@@ -387,7 +392,7 @@ const Today: Page = () => (
     <Milestone when="Dec 2018">CARTA v1.0: a new codebase, written after I left, with its UI in the browser. My Meteor version was not carried over.</Milestone>
     <Milestone when="Jul 2026">The international CARTA team won the inaugural Research Software Award at South Africa's National Science and Technology Forum (NSTF)‑South32 Awards.</Milestone>
     <Milestone when="Dec 2026">v6.0.1, the 18th stable release, from five institutes now that the Australian SKA Regional Centre (AusSRC) has joined. A React and WebAssembly frontend talks to a C++ backend over WebSocket.</Milestone>
-    <Source>Sources: cartavis.org, github.com/CARTAvis and IDIA's news of 29 July 2026; read December 2026.</Source>
+    <Source>Sources: <L href="https://cartavis.org/">cartavis.org</L>, <L href="https://github.com/CARTAvis/carta/releases">CARTA releases</L> and <L href="https://www.idia.ac.za/2026/07/29/carta-wins-nstf-south32-award/">IDIA's news of 29 July 2026</L>; read December 2026.</Source>
   </Frame>
 );
 
@@ -404,7 +409,7 @@ const Mine: Page = () => (
         I rebuilt most of the build system myself, from scratch: C++, Python and JavaScript, on Linux and macOS. There were almost no build docs, and the old build scripts no longer worked.
       </p>
     </div>
-    <Source>Counted on GitHub in December 2026, all branches, Nov 2016 – Feb 2018, duplicates removed. Repositories deleted since then are not included. Original repository: github.com/CARTAvis/carta-archived.</Source>
+    <Source>Counted on GitHub in December 2026, all branches, Nov 2016 – Feb 2018, duplicates removed. Repositories deleted since then are not included. Original repository: <L href="https://github.com/CARTAvis/carta-archived">github.com/CARTAvis/carta-archived</L>.</Source>
   </Frame>
 );
 
@@ -423,7 +428,7 @@ const LookingBack: Page = () => (
       <div style={{ color: 'var(--osd-text)', marginBottom: 14 }}>In memory of Prof. Rob Simmonds of IDIA, who joined our June 2017 review at NRAO and was CARTA's technical lead until his death in July 2026.</div>
       Thanks to the CARTA team at ASIAA and to our partners at NRAO, IDIA and the University of Alberta.
       <br />
-      cartavis.org · github.com/CARTAvis
+      <L href="https://cartavis.org/">cartavis.org</L> · <L href="https://github.com/CARTAvis">github.com/CARTAvis</L>
     </div>
   </Frame>
 );
