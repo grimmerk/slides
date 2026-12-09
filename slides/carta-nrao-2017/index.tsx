@@ -394,8 +394,8 @@ const Today: Page = () => (
 const Mine: Page = () => (
   <Frame eyebrow="Nov 2016 – Feb 2018" title="My part, in numbers">
     <div style={{ display: 'flex', gap: 32 }}>
-      <Stat value="476" label="commits, the most of any contributor to the original repository" />
-      <Stat value="43" label="pull requests opened, 38 of them merged" />
+      <Stat value="1,000+" label="commits across the CARTA repositories; the most of anyone on the original one" />
+      <Stat value="48" label="pull requests opened (42 merged), and 44 reviewed" />
       <Stat value="15" label="months leading the CARTA team at ASIAA" />
     </div>
     <div style={{ marginTop: 48, borderLeft: '4px solid var(--osd-accent)', paddingLeft: 36 }}>
@@ -404,7 +404,7 @@ const Mine: Page = () => (
         I rebuilt most of the build system myself, from scratch: C++, Python and JavaScript, on Linux and macOS. There were almost no build docs, and the old build scripts no longer worked.
       </p>
     </div>
-    <Source>Original repository, now read-only: github.com/CARTAvis/carta-archived. Counted on GitHub, December 2026.</Source>
+    <Source>Counted on GitHub in December 2026, all branches, Nov 2016 – Feb 2018, duplicates removed. Repositories deleted since then are not included. Original repository: github.com/CARTAvis/carta-archived.</Source>
   </Frame>
 );
 
